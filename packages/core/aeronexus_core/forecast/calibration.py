@@ -80,11 +80,14 @@ class ResidualTable:
         cache: dict[tuple, np.ndarray] = {}
         for i, (k, d) in enumerate(zip(keys, db, strict=True)):
             if int(k) in self.groups:
-                key = ("g", int(k)); s = 0
+                key = ("g", int(k))
+                s = 0
             elif int(d) in self.depth_pool:
-                key = ("d", int(d)); s = 1
+                key = ("d", int(d))
+                s = 1
             else:
-                key = ("a", 0); s = 2
+                key = ("a", 0)
+                s = 2
             if key not in cache:
                 src_tab = {"g": self.groups, "d": self.depth_pool}.get(key[0])
                 cache[key] = np.asarray(src_tab[key[1]]["q"] if src_tab is not None else self.global_pool["q"])

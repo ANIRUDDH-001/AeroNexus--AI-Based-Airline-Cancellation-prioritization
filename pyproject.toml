@@ -2,7 +2,7 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
-pythonpath = ["packages/core", "packages/data", "packages/datagen", "packages/ml", "apps/api"]
+pythonpath = [".", "packages/core", "packages/data", "packages/datagen", "packages/ml", "apps/api"]
 
 [tool.ruff]
 line-length = 110
@@ -11,7 +11,13 @@ extend-exclude = ["apps/occ", "docs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
-ignore = ["E501"]
+# UP042: contract enums stay (str, Enum) on purpose -- StrEnum changes str()/format() output, which feeds hashed
+# receipts and stored decisions.
+ignore = ["E501", "UP042"]
+
+[tool.ruff.lint.per-file-ignores]
+# Offline research pipelines ported from the confidential workspace: compact numeric style is kept as-is.
+"pipelines/*" = ["E401", "E701", "E702", "E741", "E731", "B007", "B023", "B905", "UP"]
 
 [tool.mypy]
 python_version = "3.11"

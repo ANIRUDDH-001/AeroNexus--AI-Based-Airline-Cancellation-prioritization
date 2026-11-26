@@ -177,11 +177,14 @@ def k_smallest_values(costs: list[int], bits: list[int], r: int, k: int, max_pop
         if vals and costs[i] == vals[-1]:
             mult[-1] += 1
         else:
-            vals.append(costs[i]); starts.append(pos); mult.append(1)
+            vals.append(costs[i])
+            starts.append(pos)
+            mult.append(1)
     qn = len(vals)
     x0, left = [0] * qn, r
     for i in range(qn):
-        x0[i] = min(mult[i], left); left -= x0[i]
+        x0[i] = min(mult[i], left)
+        left -= x0[i]
     x0 = tuple(x0)
 
     def witness(x):
@@ -205,7 +208,10 @@ def k_smallest_values(costs: list[int], bits: list[int], r: int, k: int, max_pop
             break
         for i in range(qn - 1):
             if x[i] > 0 and x[i + 1] < mult[i + 1]:
-                y = list(x); y[i] -= 1; y[i + 1] += 1; y = tuple(y)
+                y = list(x)
+                y[i] -= 1
+                y[i + 1] += 1
+                y = tuple(y)
                 if y not in seen:
                     seen.add(y)
                     heapq.heappush(heap, (cost - vals[i] + vals[i + 1], y))
