@@ -31,6 +31,7 @@ CAPABILITIES: dict[str, tuple[CapabilityStatus, str, str | None]] = {
     "cancellation_timing": (_U, "Cancellation decision timestamps unknown; retrospective replay reveals cancellations "
                                 "by configured rule", "J#2"),
     "delay_forecast": (_A, "D3c hybrid / D1 day-ahead models with grouped conformal intervals", None),
+    "network_simulation": (_A, "Tail-chain delay propagation (D3c hybrid residual on the physical rule)", None),
     "cut_allocation": (_A, "Exact k-best allocation of a controller cut target under the stated cost interpretation", None),
     "network_recovery": (_P, "Experimental: supported constraints only (rotation continuity, configured delay policy)", None),
 }
@@ -38,8 +39,23 @@ CAPABILITIES: dict[str, tuple[CapabilityStatus, str, str | None]] = {
 UNKNOWN_FOR_DECISIONS = ("crew_legality", "pax_connections", "maintenance", "airport_slots", "curfews", "min_turn_confirmed")
 
 
-def capabilities() -> list[Capability]:
-    return [Capability(capability_id=k, status=s, reason=r, data_dependency=d) for k, (s, r, d) in CAPABILITIES.items()]
+# core operation -> the capability that states whether it can execute as advertised
+OPERATION_CAPABILITY = {"forecast": "delay_forecast", "allocate_cuts": "cut_allocation", "simulate": "network_simulation",
+                        "recommend_recovery": "network_recovery", "reconstruct": "aircraft_rotation"}
+
+
+def capabilities(overrides: dict[str, tuple[CapabilityStatus, str]] | None = None) -> list[Capability]:
+    """The static data-capability table, with `overrides` (capability_id -> (status, reason)) applied.
+
+    The static table describes what the data can support when every artifact is present. A running service must pass
+    overrides derived from what it actually loaded (CoreService.capabilities), so that nothing is advertised as
+    AVAILABLE when the operation cannot execute."""
+    out = []
+    for k, (s, r, d) in CAPABILITIES.items():
+        if overrides and k in overrides:
+            s, r = overrides[k]
+        out.append(Capability(capability_id=k, status=s, reason=r, data_dependency=d))
+    return out
 
 
 # constraints that a cancellation-only plan cannot violate (it creates no new or retimed movement)

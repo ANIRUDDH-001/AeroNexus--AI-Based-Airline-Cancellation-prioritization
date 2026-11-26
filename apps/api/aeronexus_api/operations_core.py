@@ -10,6 +10,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from aeronexus_core.capability.registry import OPERATION_CAPABILITY
 from aeronexus_core.contracts.types import CutAllocationRequest, CutAllocationResponse
 from aeronexus_data.resources import ResourceUnavailable, compute_slot
 from aeronexus_data.store import CanonicalStore
@@ -64,7 +65,10 @@ class CoreAdapter:
                 return allocation.allocate_cuts(request, costs)
 
             def capabilities(self):
-                return capabilities.capabilities()
+                # Allocation-only fallback: everything that needs the full core is unavailable, said so explicitly.
+                down = {cap: (capabilities.CapabilityStatus.UNAVAILABLE, "Core service not loaded; allocation-only mode")
+                        for op, cap in capabilities.OPERATION_CAPABILITY.items() if op != "allocate_cuts"}
+                return capabilities.capabilities(down)
 
         self._allocator = Allocator()
         if self.service is None:
@@ -74,8 +78,29 @@ class CoreAdapter:
         method = getattr(self.service, operation, None)
         return method if callable(method) else getattr(self._allocator, operation, None)
 
+    def capability_status(self, operation: str) -> str | None:
+        """Runtime capability status of a core operation (AVAILABLE / PARTIAL / UNAVAILABLE), None if unmapped."""
+        cap = OPERATION_CAPABILITY.get(operation)
+        if cap is None or not callable(self._method("capabilities")):
+            return None
+        try:
+            for item in self.capabilities():
+                item = item if isinstance(item, dict) else item.model_dump()
+                if item.get("capability_id") == cap:
+                    return str(getattr(item.get("status"), "value", item.get("status")))
+        except Exception:  # a broken registry never makes an operation look executable
+            return "UNAVAILABLE"
+        return None
+
     def connected(self, operation: str) -> bool:
-        return callable(self._method(operation))
+        """Callable AND able to execute as advertised (its capability is not UNAVAILABLE)."""
+        return callable(self._method(operation)) and self.capability_status(operation) != "UNAVAILABLE"
+
+    def operation_status(self, operation: str) -> str:
+        if not callable(self._method(operation)):
+            return "NOT_READY"
+        status = self.capability_status(operation)
+        return {"UNAVAILABLE": "UNAVAILABLE", "PARTIAL": "DEGRADED"}.get(status or "", "CONNECTED")
 
     def capabilities(self):
         operation = self._method("capabilities")
@@ -86,7 +111,7 @@ class CoreAdapter:
 
     def execute(self, operation: str, *arguments: Any):
         method = self._method(operation)
-        if not callable(method):
+        if not callable(method) or not self.connected(operation):
             raise CoreUnavailable(operation)
         if not self._slot.acquire(blocking=False):
             raise CoreBusy

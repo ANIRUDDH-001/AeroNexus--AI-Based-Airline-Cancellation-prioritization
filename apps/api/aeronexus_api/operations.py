@@ -407,14 +407,19 @@ def health(request: Request):
         else:
             canonical = "READY"
     return emit(request, {"service": "AeroNexus Operations", "canonical": canonical,
-                         "core": core.load_status, "methods": {method: core.connected(method) for method in METHODS}})
+                         "core": core.load_status, "methods": {method: core.connected(method) for method in METHODS},
+                         "operations": {method: core.operation_status(method) for method in METHODS}})
 
 
 @app.get(API + "/ready")
 def ready(request: Request):
     source = store(request)
+    core = request.app.state.core
+    operations = {method: core.operation_status(method) for method in METHODS}
     return emit(request, {"first_day": source.first_day, "last_day": source.last_day,
-                          "default_day": source.last_day, "readiness_scope": "canonical_data"})
+                          "default_day": source.last_day, "readiness_scope": "canonical_data",
+                          "core": core.load_status, "operations": operations,
+                          "decision_ready": operations["allocate_cuts"] in ("CONNECTED", "DEGRADED")})
 
 
 @app.get(API + "/capabilities")
@@ -430,7 +435,7 @@ def capabilities(request: Request):
     for key, reason in FEATURES.items():
         registry.setdefault(key, Capability(capability_id=key, status="UNAVAILABLE", reason=reason))
     return emit(request, {"features": list(registry.values()),
-                          "operations": {method: "CONNECTED" if core.connected(method) else "NOT_READY" for method in METHODS}})
+                          "operations": {method: core.operation_status(method) for method in METHODS}})
 
 
 @app.get(API + "/overview")

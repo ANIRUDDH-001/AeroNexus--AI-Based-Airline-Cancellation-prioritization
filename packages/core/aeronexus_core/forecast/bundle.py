@@ -34,6 +34,47 @@ def sha256_full(p: Path) -> str:
     return h.hexdigest()
 
 
+_HEX64 = frozenset("0123456789abcdef")
+
+
+def _plain(name) -> bool:
+    return isinstance(name, str) and bool(name) and not any(x in name for x in ("/", "\\", ".."))
+
+
+def current_errors(cur) -> list[str]:
+    """Structural validation of CURRENT.json (types only; artifact existence is checked by the digest pass)."""
+    if not isinstance(cur, dict):
+        return [f"CURRENT.json is a {type(cur).__name__}, expected an object"]
+    errs = []
+    sv = cur.get("set_version")
+    if not isinstance(sv, str) or not sv:
+        errs.append("CURRENT.json set_version missing or not a string")
+    for k, v in cur.items():
+        if k in ("set_version", "calibration", "phys"):
+            continue
+        if not (_plain(k) and _plain(v)):
+            errs.append(f"CURRENT.json entry {k!s:.40} is not a plain model-id -> version string")
+    cal = cur.get("calibration", {})
+    if not isinstance(cal, dict) or not all(_plain(k) and _plain(t) for k, t in cal.items()):
+        errs.append("CURRENT.json calibration is not an object of table-id strings")
+    ph = cur.get("phys")
+    if ph is not None and not (isinstance(ph, dict) and all(
+            isinstance(ph.get(x), (int, float)) and not isinstance(ph.get(x), bool) for x in ("m", "a", "c"))):
+        errs.append("CURRENT.json phys must be an object with numeric m, a, c")
+    return errs
+
+
+def manifest_errors(man) -> list[str]:
+    if not isinstance(man, dict):
+        return [f"{MANIFEST} is a {type(man).__name__}, expected an object"]
+    files = man.get("files")
+    if not isinstance(files, dict):
+        return [f"{MANIFEST} files is not an object"]
+    bad = [str(k)[:40] for k, v in files.items()
+           if not (isinstance(k, str) and isinstance(v, str) and len(v) == 64 and set(v) <= _HEX64)]
+    return [f"{MANIFEST} entries without a sha256 hex digest: {', '.join(bad[:4])}"] if bad else []
+
+
 def required_files(serving_dir: Path, cur: dict) -> list[str]:
     req = ["CURRENT.json"]
     for k, v in cur.items():
@@ -69,14 +110,20 @@ def verify_bundle(serving_dir: Path) -> BundleReport:
         cur = json.loads(cp.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         return BundleReport(False, None, errors=[f"CURRENT.json unreadable: {type(e).__name__}"])
+    cerr = current_errors(cur)
+    if cerr:
+        return BundleReport(False, None, errors=cerr)
     sv = cur.get("set_version")
     if not mp.exists():
         return BundleReport(False, sv, errors=[f"{MANIFEST} missing (no pinned digests)"])
     try:
         man = json.loads(mp.read_text(encoding="utf-8"))
-        files = dict(man["files"])
-    except (OSError, ValueError, KeyError, TypeError) as e:
+    except (OSError, ValueError) as e:
         return BundleReport(False, sv, errors=[f"{MANIFEST} unreadable: {type(e).__name__}"])
+    merr = manifest_errors(man)
+    if merr:
+        return BundleReport(False, sv, errors=merr)
+    files = dict(man["files"])
     errs = []
     if man.get("algorithm") != "sha256":
         errs.append("manifest algorithm is not sha256")
@@ -85,7 +132,11 @@ def verify_bundle(serving_dir: Path) -> BundleReport:
     errs += [f"{rel} not covered by manifest" for rel in required_files(serving_dir, cur) if rel not in files]
     n, base = 0, serving_dir.resolve()
     for rel, want in sorted(files.items()):
-        p = (serving_dir / rel).resolve()
+        try:
+            p = (serving_dir / rel).resolve()
+        except (OSError, ValueError):
+            errs.append(f"{rel[:40]} unresolvable path")
+            continue
         if base not in p.parents:
             errs.append(f"{rel} outside serving dir")
         elif not p.exists():

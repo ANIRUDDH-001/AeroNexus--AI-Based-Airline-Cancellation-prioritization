@@ -44,7 +44,7 @@ from aeronexus_core.contracts.types import (
     SimulationResult,
 )
 from aeronexus_core.costs.registry import CostRegistry
-from aeronexus_core.engine import ServingModels, SnapshotContext, build_context
+from aeronexus_core.engine import BoundedCache, ServingModels, SnapshotContext, build_context
 from aeronexus_core.forecast.registry import ModelRegistry, confidential_root
 from aeronexus_core.forecast.service import forecast as _forecast
 from aeronexus_core.network import reconstruct as _rec
@@ -53,7 +53,8 @@ from aeronexus_core.network.simulate import simulate as _simulate
 from aeronexus_core.provenance import audited, digest
 from aeronexus_core.recovery.search import recommend_recovery as _recover
 
-CTX_CACHE = 4
+CTX_CACHE = 4       # snapshot contexts (each holds prepared arrays + the deterministic simulation)
+DAY_CACHE = 8       # per-ops-date history statistics and rotation priors (a workbench session touches a few days)
 RECON_UNCALIBRATED_NOTE = ("confidence is a softmax posterior compounded along the chain, NOT a calibrated probability "
                            "(E-CORE-06: underconfident, ECE about 0.23); the threshold was chosen on calibration days for "
                            ">= 0.90 conditional accuracy and checked on disjoint evaluation days")
@@ -72,8 +73,9 @@ class CoreService:
         self.notes = list(notes or [])
         self._lock = threading.Lock()
         self._ctx: OrderedDict[str, SnapshotContext] = OrderedDict()
-        self._hist: dict[date, object] = {}
-        self._priors: dict[date, object] = {}
+        # Bounded (finding C): the service runs for days and requests can name any date in the dataset.
+        self._hist: BoundedCache = BoundedCache(DAY_CACHE)
+        self._priors: BoundedCache = BoundedCache(DAY_CACHE)
 
     # ------------------------------------------------------------------ construction
     @classmethod
@@ -143,6 +145,11 @@ class CoreService:
                 self._ctx.popitem(last=False)
             return ctx
 
+    def cache_stats(self) -> dict[str, int]:
+        with self._lock:
+            return {"contexts": len(self._ctx), "history_days": len(self._hist), "prior_days": len(self._priors),
+                    "derived_entries": sum(len(c.cache) for c in self._ctx.values())}
+
     def _priors_for(self, d: date):
         with self._lock:
             if d not in self._priors:
@@ -167,8 +174,45 @@ class CoreService:
         return s.model_copy(update={"legs": legs}), len(take)
 
     # ------------------------------------------------------------------ operations
+    def runtime_overrides(self) -> dict:
+        """Capability status derived from what this instance actually loaded (finding B: never AVAILABLE when the
+        advertised operation cannot execute). AVAILABLE = full method; PARTIAL = runs on a documented fallback or with
+        a stated limitation; UNAVAILABLE = the operation refuses."""
+        from aeronexus_core.contracts.types import CapabilityStatus as CS
+        m, o = self.models, {}
+        missing = sorted(k for k in m.unavailable if k != "serving_bundle")
+        bundle = m.unavailable.get("serving_bundle")
+        why = (f"serving bundle not verified ({bundle[:120]})" if bundle else
+               ("missing: " + ", ".join(missing)) if missing else "")
+        no_hist = self.history is None
+        if m.hybrid and m.d1 is not None and m.cal_d3 is not None and m.cal_d1 is not None and not no_hist:
+            o["delay_forecast"] = (CS.AVAILABLE, "D3c hybrid / D1 day-ahead models with grouped conformal intervals")
+        else:
+            chain = ("D3c hybrid" if m.hybrid else "physical rule only" if m.phys is not None
+                     else "no tail-chain model: trailing-history H0 means only")
+            o["delay_forecast"] = (CS.PARTIAL, f"FALLBACK: {chain}; {why or 'all models loaded'}"
+                                   + ("; no history backend (H0 features missing, confidence LOW)" if no_hist else ""))
+        if m.hybrid:
+            o["network_simulation"] = (CS.AVAILABLE, "Tail-chain delay propagation (D3c hybrid residual on the physical rule)")
+        elif m.phys is not None:
+            o["network_simulation"] = (CS.PARTIAL, f"FALLBACK: physical rule without the D3c residual; {why}")
+        else:
+            o["network_simulation"] = (CS.UNAVAILABLE, f"No verified propagation parameters; {why or 'phys missing'}")
+        if self.costs is None:
+            o["cut_allocation"] = (CS.UNAVAILABLE, "Cost registry unavailable: the objective cannot be evaluated")
+            o["cost_semantics"] = (CS.UNAVAILABLE, "Cost registry unavailable")
+            o["network_recovery"] = (CS.UNAVAILABLE, "Cost registry unavailable")
+        elif o["network_simulation"][0] == CS.UNAVAILABLE:
+            o["network_recovery"] = (CS.UNAVAILABLE, "Network simulation unavailable: " + o["network_simulation"][1])
+        if self.card is None:
+            o["aircraft_rotation"] = (CS.PARTIAL, "Observed tails; R2 inference at the conservative default threshold "
+                                                  f"{_rec.DEFAULT_THRESHOLD} (reliability method card missing)")
+        elif self.card.get("capability") != "AVAILABLE_ESTIMATE":
+            o["aircraft_rotation"] = (CS.PARTIAL, "Observed tails only: R2 inference disabled by its method card")
+        return o
+
     def capabilities(self):
-        return _capabilities()
+        return _capabilities(self.runtime_overrides())
 
     def reconstruct(self, snapshot: NetworkSnapshot) -> ReconstructionResponse:
         with audited("reconstruct", snapshot, {"snapshot_id": snapshot.snapshot_id, "data_version": snapshot.data_version}) as box:
@@ -213,13 +257,15 @@ class CoreService:
 
     def allocate_cuts(self, req: CutAllocationRequest) -> CutAllocationResponse:
         if self.costs is None:
-            return CutAllocationResponse(status=ResponseStatus.ERROR, capabilities=_capabilities(),
+            return CutAllocationResponse(status=ResponseStatus.ERROR, capabilities=self.capabilities(),
                                          error=CoreError(code=ErrorCode.MODEL_UNAVAILABLE, message="cost registry unavailable"))
-        return _allocate_cuts(req, self.costs)
+        resp = _allocate_cuts(req, self.costs)
+        resp.capabilities = self.capabilities()
+        return resp
 
     def recommend_recovery(self, req: RecoveryRequest) -> RecoveryResponse:
         if self.costs is None:
-            return RecoveryResponse(status=ResponseStatus.ERROR, capabilities=_capabilities(),
+            return RecoveryResponse(status=ResponseStatus.ERROR, capabilities=self.capabilities(),
                                     error=CoreError(code=ErrorCode.MODEL_UNAVAILABLE, message="cost registry unavailable"))
         t0 = time.perf_counter()
         with audited("recommend_recovery", req, {"snapshot_id": req.snapshot.snapshot_id,
@@ -238,6 +284,7 @@ class CoreService:
             box["notes"].extend(ctx.notes)
             box["outputs"] = [[a.key() for a in p.actions] for p in resp.plans]
         resp.audit = box["audit"]
+        resp.capabilities = self.capabilities()
         return resp
 
 

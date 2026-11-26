@@ -597,11 +597,13 @@ def recommend_recovery(req: RecoveryRequest, ctx: SnapshotContext, registry: Cos
 def base_results(ctx: SnapshotContext, U: np.ndarray, key: tuple) -> dict:
     """Do-nothing chain results of EVERY tail under scenarios U (full simulation), cached on the context (read-only
     afterwards). Tails are independent in crew-agnostic mode, so a plan only changes the tails it touches."""
-    if key not in ctx.cache:
+    res = ctx.cache.get(key)
+    if res is None:
         t0 = time.perf_counter()
-        ctx.cache[key] = run_plan(ctx, resolve(ctx, []), U, key[-1], incremental=False)
+        res = run_plan(ctx, resolve(ctx, []), U, key[-1], incremental=False)
+        ctx.cache[key] = res
         ctx.cache[(*key, "seconds")] = time.perf_counter() - t0
-    return ctx.cache[key]
+    return res
 
 
 class _LazyBase:

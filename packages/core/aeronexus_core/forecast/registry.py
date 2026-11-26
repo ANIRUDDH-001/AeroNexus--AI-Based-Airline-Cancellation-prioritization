@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -20,14 +19,15 @@ from typing import Any
 
 from aeronexus_core.forecast.calibration import ResidualTable
 from aeronexus_core.forecast.features import FEATURE_SETS, feature_schema_hash
+from aeronexus_core.paths import confidential_root  # noqa: F401  (re-exported; the one resolver)
 
-DEFAULT_ROOT = Path(r"C:\Users\ANIRUDDH\AeroNexus-Confidential")
 REQUIRED_META = ["model_id", "version", "task", "objective", "features_num", "features_cat", "categories",
                  "train_window", "feature_schema_hash", "lightgbm_version", "fingerprint"]
 
 
-def confidential_root() -> Path:
-    return Path(os.environ.get("AERONEXUS_CONFIDENTIAL_ROOT", str(DEFAULT_ROOT)))
+META_TYPES: dict[str, type | tuple[type, ...]] = {
+    "model_id": str, "version": (str, int), "task": str, "objective": str, "features_num": list, "features_cat": list,
+    "categories": dict, "feature_schema_hash": str, "lightgbm_version": str, "fingerprint": str}
 
 
 def sha256_file(p: Path) -> str:
@@ -89,10 +89,16 @@ class ModelRegistry:
             raise ModelUnavailable(r.summary())
 
     def current(self) -> dict[str, Any]:
+        """CURRENT.json as an object; {} when absent, unreadable or structurally invalid (the bundle report then
+        carries the reason and every model is unavailable)."""
         p = self.serving_dir / "CURRENT.json"
-        if not p.exists():
+        try:
+            cur = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
             return {}
-        return json.loads(p.read_text(encoding="utf-8"))
+        from aeronexus_core.forecast.bundle import current_errors
+
+        return {} if current_errors(cur) else cur
 
     def load(self, model_id: str, version: str | None = None) -> LoadedModel:
         version = version or self.current().get(model_id)
@@ -107,10 +113,18 @@ class ModelRegistry:
             mp, metap = d / "model.txt", d / "meta.json"
             if not mp.exists() or not metap.exists():
                 raise ModelUnavailable(f"artifact missing: {d}")
-            meta = json.loads(metap.read_text(encoding="utf-8"))
+            try:
+                meta = json.loads(metap.read_text(encoding="utf-8"))
+            except ValueError as e:
+                raise ModelUnavailable(f"{key}: meta.json unreadable ({type(e).__name__})") from None
+            if not isinstance(meta, dict):
+                raise ModelUnavailable(f"{key}: meta.json is not an object")
             miss = [k for k in REQUIRED_META if k not in meta]
             if miss:
                 raise ModelUnavailable(f"{key}: meta missing {miss}")
+            bad = [k for k, t in META_TYPES.items() if not isinstance(meta[k], t)]
+            if bad or meta["model_id"] != model_id or str(meta["version"]) != str(version):
+                raise ModelUnavailable(f"{key}: meta inconsistent (bad types {bad}; model_id/version must match CURRENT)")
             fp = sha256_file(mp)
             if fp != meta["fingerprint"]:
                 raise ModelUnavailable(f"{key}: fingerprint mismatch {fp} != {meta['fingerprint']}")
@@ -122,7 +136,10 @@ class ModelRegistry:
             if want and lgb.__version__ != want:  # parity (E-049) was verified only with the training version
                 raise ModelUnavailable(f"{key}: lightgbm {lgb.__version__} installed, model trained and parity-verified "
                                        f"with {want}; install aeronexus-core[serving]")
-            b = lgb.Booster(model_file=str(mp))
+            try:
+                b = lgb.Booster(model_file=str(mp))
+            except Exception as e:  # LightGBMError on a corrupt text model: fail closed with a reason, never crash
+                raise ModelUnavailable(f"{key}: model file unreadable ({type(e).__name__})") from None
             m = LoadedModel(model_id, version, meta, b, mp)
             self._cache[key] = m
             return m
@@ -130,7 +147,7 @@ class ModelRegistry:
     def try_load(self, model_id: str) -> tuple[LoadedModel | None, str | None]:
         try:
             return self.load(model_id), None
-        except (ModelUnavailable, ImportError, OSError) as e:
+        except (ModelUnavailable, ImportError, OSError, ValueError) as e:
             return None, str(e)
 
     def calibration(self, table_id: str | None = None, model_id: str = "d3c_hybrid") -> ResidualTable | None:
@@ -143,7 +160,10 @@ class ModelRegistry:
                 p = self.serving_dir / "calibration" / f"{table_id}.json"
                 if not p.exists():
                     return None
-                t = ResidualTable.from_json(p.read_text(encoding="utf-8"))
+                try:
+                    t = ResidualTable.from_json(p.read_text(encoding="utf-8"))
+                except (KeyError, TypeError, AttributeError, IndexError) as e:  # structurally wrong table
+                    raise ValueError(f"calibration {table_id} malformed ({type(e).__name__})") from None
                 rel = self.serving_dir / "calibration" / f"{table_id}.reliability.json"
                 if rel.exists():  # measured reliability evidence (E-CORE-09) kept beside, never inside, the table
                     t.meta["reliability"] = json.loads(rel.read_text(encoding="utf-8"))

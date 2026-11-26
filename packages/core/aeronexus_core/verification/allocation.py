@@ -6,6 +6,9 @@ A plan that fails any check is never returned as a valid recommendation (status 
 """
 from __future__ import annotations
 
+import math
+import numbers
+
 from aeronexus_core.capability.registry import NOT_APPLICABLE_TO_CANCELLATION, UNKNOWN_FOR_DECISIONS
 from aeronexus_core.contracts.types import (
     CutAllocationRequest,
@@ -61,6 +64,30 @@ def independent_units(req: CutAllocationRequest) -> dict[frozenset, str]:
     return out
 
 
+def _shape_errors(unit_ids, unit_legs, claimed_objective, eligible_ids, P=None) -> list[str]:
+    errs = [] if isinstance(P, CancelParams) else ["cost parameters missing: the objective cannot be recomputed"]
+    if not isinstance(unit_ids, (list, tuple)) or not all(isinstance(u, str) and u for u in unit_ids):
+        errs.append("unit ids must be a list of non-empty strings")
+    if not isinstance(unit_legs, dict):
+        return errs + ["unit->legs mapping is not a mapping"]
+    if not isinstance(eligible_ids, (set, frozenset, list, tuple)):
+        errs.append("eligible unit set is not a collection")
+    for u, legs in unit_legs.items():
+        if not isinstance(legs, (list, tuple)) or not legs:
+            errs.append(f"unit {u!s:.40} has no legs")
+        elif not all(isinstance(x, str) and x for x in legs):
+            errs.append(f"unit {u!s:.40} has non-string leg ids")
+    if isinstance(unit_ids, (list, tuple)):
+        absent = [u for u in unit_ids if isinstance(u, str) and u not in unit_legs]
+        if absent:
+            errs.append("units without a leg mapping: " + ",".join(absent[:5]))
+    ok = (isinstance(claimed_objective, numbers.Real) and not isinstance(claimed_objective, bool)
+          and math.isfinite(claimed_objective))
+    if not ok:
+        errs.append("claimed objective is not a finite number")
+    return errs
+
+
 def verify_allocation(req: CutAllocationRequest, unit_ids: list[str], unit_legs: dict[str, list[str]],
                       claimed_objective: float, P: CancelParams, lf_fill: float | None,
                       eligible_ids: set[str]) -> VerificationReport:
@@ -70,6 +97,19 @@ def verify_allocation(req: CutAllocationRequest, unit_ids: list[str], unit_legs:
 
     def ck(cid: str, ok: bool, detail: str = ""):
         checks.append(VerificationCheck(check_id=cid, passed=bool(ok), detail=detail))
+
+    # Input shape is checked before anything indexes into it: malformed, empty or contradictory input is a structured
+    # verification failure, never an exception and never an accepted plan.
+    shape_err = _shape_errors(unit_ids, unit_legs, claimed_objective, eligible_ids, P)
+    if shape_err:
+        ck("input_well_formed", False, "; ".join(shape_err[:5]))
+        return VerificationReport(passed=False, checks=checks, feasibility_scope=FeasibilityScope.INFEASIBLE_SUPPORTED,
+                                  unknown_constraints=[k for k in UNKNOWN_FOR_DECISIONS
+                                                       if k not in NOT_APPLICABLE_TO_CANCELLATION],
+                                  recomputed_objective=None)
+    unit_legs = {u: list(v) for u, v in unit_legs.items()}
+    eligible_ids = set(eligible_ids)
+    ck("input_well_formed", True)
 
     # ST-02: the solver's unit -> leg mapping and unit ids are not trusted; each unit must be reproducible from raw
     # legs (cardinality, direction, ops day, window, pairing gap / station touch) under its own expected id.
@@ -126,8 +166,8 @@ def verify_allocation(req: CutAllocationRequest, unit_ids: list[str], unit_legs:
             recomputed = recompute_cancel_objective(legs, info, ri, P)["total"]
             ok = abs(recomputed - claimed_objective) <= REL_TOL * max(1.0, abs(claimed_objective))
             ck("objective_recomputed", ok, f"claimed {claimed_objective:.4f} recomputed {recomputed:.4f}")
-        except (ValueError, KeyError) as e:
-            ck("objective_recomputed", False, str(e))
+        except (ValueError, KeyError, TypeError, AttributeError, ZeroDivisionError) as e:
+            ck("objective_recomputed", False, f"{type(e).__name__}: {e}")
     else:
         ck("objective_recomputed", False, "skipped: invalid legs")
     passed = all(c.passed for c in checks)

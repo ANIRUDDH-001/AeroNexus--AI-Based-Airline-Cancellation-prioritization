@@ -10,6 +10,7 @@ snapshot as given. It is immutable after construction and safe to share across r
 """
 from __future__ import annotations
 
+from collections import OrderedDict
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
@@ -26,11 +27,50 @@ from aeronexus_core.forecast.features import (
     build_history_stats,
     feature_schema_hash,
 )
-from aeronexus_core.forecast.registry import LoadedModel, ModelRegistry
+from aeronexus_core.forecast.registry import LoadedModel, ModelRegistry, ModelUnavailable
 from aeronexus_core.network.propagate import ChainResult, Overlay, PhysParams, Prepared, simulate_overlay
 from aeronexus_core.network.state import NetworkState, state_from_snapshot
 
 HistoryProvider = Callable[[date], pd.DataFrame | None]
+
+
+class BoundedCache(OrderedDict):
+    """Least-recently-used mapping with a hard entry cap (finding C: no cache in a long-running service may grow with
+    the number of distinct dates, seeds or requests). Reads refresh recency; inserts evict the oldest entries.
+    Not itself locked: owners either hold their own lock or only cache idempotent, recomputable values."""
+
+    def __init__(self, maxsize: int):
+        if maxsize < 1:
+            raise ValueError("maxsize must be >= 1")
+        super().__init__()
+        self.maxsize = maxsize
+        self.evictions = 0
+
+    def __getitem__(self, key):
+        value = super().__getitem__(key)
+        self.move_to_end(key)
+        return value
+
+    def __setitem__(self, key, value):
+        super().__setitem__(key, value)
+        self.move_to_end(key)
+        while len(self) > self.maxsize:
+            self.popitem(last=False)
+            self.evictions += 1
+
+    def get(self, key, default=None):
+        return self[key] if key in self else default
+
+    def setdefault(self, key, default=None):
+        if key in self:
+            return self[key]
+        self[key] = default
+        return default
+
+
+# Per-context derived results (recovery do-nothing simulations). One recovery request writes 5 entries
+# (search, its timing, 3 hold-out partials); 15 keeps the 3 most recent seeds/scenario settings per snapshot.
+CTX_DERIVED_CACHE = 15
 
 
 @dataclass
@@ -48,9 +88,9 @@ class ServingModels:
     @classmethod
     def load(cls, reg: ModelRegistry) -> ServingModels:
         m = cls()
+        rep = reg.bundle_report()
         cur = reg.current()
         m.set_version = cur.get("set_version")
-        rep = reg.bundle_report()
         if not rep.ok:  # ST-04 fail closed: no model, calibration table or physical parameter from an unverified set
             m.unavailable["serving_bundle"] = rep.summary()
             for k in ("d3c_hybrid", "d1_lgb_l1", "c15_h1", "phys",
@@ -71,7 +111,7 @@ class ServingModels:
         for mid, attr in (("d3c_hybrid", "cal_d3"), ("d1_lgb_l1", "cal_d1"), ("phys", "cal_phys")):
             try:
                 t = reg.calibration(cal.get(mid), mid) if cal.get(mid) else None
-            except (OSError, ValueError) as e:  # corrupt table -> unavailable, never a crash
+            except (OSError, ValueError, ModelUnavailable) as e:  # corrupt table -> unavailable, never a crash
                 t = None
                 m.unavailable[f"calibration:{mid}"] = str(e)
             setattr(m, attr, t)
@@ -116,7 +156,8 @@ class SnapshotContext:
     models: ServingModels
     det: dict[str, ChainResult]  # deterministic simulation of the snapshot as given (no actions, no noise)
     notes: list[str] = field(default_factory=list)
-    cache: dict = field(default_factory=dict)  # derived, write-once results (e.g. do-nothing scenario simulations)
+    # derived, recomputable results (e.g. do-nothing scenario simulations), bounded LRU
+    cache: BoundedCache = field(default_factory=lambda: BoundedCache(CTX_DERIVED_CACHE))
 
     @property
     def mode(self) -> str:
