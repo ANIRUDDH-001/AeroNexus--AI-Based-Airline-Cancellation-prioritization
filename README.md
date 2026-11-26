@@ -89,6 +89,8 @@ Copy `.env.example` to `.env`; it documents every variable. The main ones:
 | `AERONEXUS_ALLOWED_ORIGINS` | empty | Extra exact browser origins the API accepts |
 | `AERONEXUS_FULL_ACCEPTANCE` | empty | `1` makes the real-data acceptance suite strict |
 
+The root must not lie inside the checkout, a OneDrive folder, or the folder that holds the checkout (unless that
+folder is your home directory); such a root is refused and tests error instead of skipping.
 If the root or any expected file is missing, `/v1/ready` fails and `/v1/capabilities` marks the affected
 capability unavailable with a reason. Nothing is substituted.
 
