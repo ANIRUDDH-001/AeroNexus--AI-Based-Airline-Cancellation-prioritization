@@ -16,6 +16,7 @@ data/instances/*.json
 !data/instances/.gitkeep
 .env
 .env.*
+!.env.example
 
 # Node
 node_modules/
@@ -34,3 +35,24 @@ desktop.ini
 
 # Brainstorm visual companion sessions
 .superpowers/
+
+# Real IndiGo data (confidential, local only)
+data/real/
+
+# Never commit confidential material or its derivatives (they belong in the local confidential workspace)
+*.parquet
+*.csv
+*.xlsx
+*.xls
+*.pptx
+*.docx
+*.pdf
+*.log
+*.joblib
+*.pkl
+data.zip
+/models/serving/
+/runs/
+/integration_coordination/
+apps/occ/test-results/
+apps/occ/playwright-report/
