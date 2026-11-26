@@ -67,7 +67,7 @@ export function OperationsConsole() {
     <a className="ops-skip" href="#ops-main">Skip to workspace</a>
     <aside className="ops-sidebar">
       <div className="ops-brand"><div className="ops-brand-icon"><Activity size={23} aria-hidden="true"/></div>
-        <div><strong>AeroNexus</strong><span>IndiGo operations</span></div>
+        <div><strong>AeroNexus</strong><span>OCC decision support</span></div>
       </div>
       <nav aria-label="Operations workspace">
         {views.map(({ id, icon: Icon, name }) => <button key={id} type="button" className={id === view ? "ops-current" : undefined}
@@ -90,7 +90,7 @@ export function OperationsConsole() {
       </header>
       <main id="ops-main" className="ops-main" tabIndex={-1}>
         <div className="ops-page-head">
-          <div><h1>{title}</h1><p>{view === "control" ? "Assess a disruption, optimize the intervention and verify the result." : "IndiGo historical operations and decision support."}</p></div>
+          <div><h1>{title}</h1><p>{view === "control" ? "Assess a disruption, optimize the intervention and verify the result." : "Historical airline operations and decision support (independent student project)."}</p></div>
           <Status>Historical workspace</Status>
         </div>
         {ready.error && <Notice title="Canonical readiness check failed" tone="danger">

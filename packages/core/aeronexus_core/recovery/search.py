@@ -222,7 +222,7 @@ def recommend_recovery(req: RecoveryRequest, ctx: SnapshotContext, registry: Cos
     mark("baseline_search_sample")
 
     def exhausted(stage: str, depth: int = 0, n_eval: int = 0) -> RecoveryResponse:
-        """Hard-deadline abstention before any plan was evaluated; no background work has been started yet."""
+        """Deadline abstention (cooperative check) before any plan was evaluated; no background work has been started yet."""
         mark(stage)
         stats = SearchStats(depth_reached=depth, scenarios_per_evaluation=S, candidates_generated=gen,
                             candidates_rejected=dict(rej), evaluations_completed=n_eval, distinct_plans_evaluated=1,
@@ -288,7 +288,7 @@ def recommend_recovery(req: RecoveryRequest, ctx: SnapshotContext, registry: Cos
             batch_holds.append({int(i): mand_plan.hold[int(i)] for i in ch if int(i) in mand_plan.hold})
             batch_keys.append((t, frozenset(comb)))
     mark("candidates")
-    # chunked so the hard deadline is checked between chunks (chains are simulated independently on the same common
+    # chunked so the cooperative deadline is checked between chunks (chains are simulated independently on the same common
     # random numbers, so chunking does not change any result); a chunk is started only if the slowest one so far fits
     n_eval, chunk_est = 0, 0.0
     step = max(1, -(-len(batch_chains) // EVAL_CHUNKS))

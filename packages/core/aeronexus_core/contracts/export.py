@@ -35,7 +35,7 @@ ACCEPTANCE = {
         "reported objective/improvement/scenario_stats are measured on fresh hold-out draws; plans ranked by that value",
         "no plans -> status ABSTAIN with reason NO_CANDIDATES | NO_IMPROVEMENT | ALL_FAILED_VERIFICATION | BUDGET_EXHAUSTED",
         "no recovery work continues after the call returns (hold-out worker stopped and joined)",
-        "hard deadline: checks between per-tail chunks and before every finalist stage (hold-out, stresses, reference verification); worst-case overrun is one already-started stage; search.stage_ms reports wall time per stage",
+        "cooperative (not preemptive) deadline: checks between per-tail chunks and before every finalist stage (hold-out, stresses, reference verification); worst-case overrun is one already-started stage; search.stage_ms reports wall time per stage",
         "a kept plan's search-added cycles beat the mandatory-only plan by > 2 paired SE on the hold-out draws AND on "
         "the same draws with the severe tail inflated 2x AND deflated 2x (else PLAN:NOT_ROBUST_TO_TAIL_STRESS)",
     ],

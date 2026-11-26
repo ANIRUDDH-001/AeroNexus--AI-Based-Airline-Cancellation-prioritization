@@ -14,11 +14,11 @@ The tool is advisory. A controller reviews every result, and nothing is dispatch
 
 | Capability | What it does | Status |
 |---|---|---|
-| Cut allocation | Exact top-k selection of K cancellation units (round-trip cycles or single legs) at a station inside a time window, minimizing the configured cancellation cost. The solution is checked against an independent re-derivation of the units and a brute-force recomputation. The result is compared with a frequency-first baseline on the same eligible set. | Core capability |
+| Cut allocation | Exact top-k selection of K cancellation units (round-trip cycles or single legs) at a station inside a time window, minimizing the configured cancellation cost. Every plan is checked by re-deriving its units from the snapshot and recomputing its objective independently. The result is compared with a frequency-first baseline on the same eligible set. | Core capability |
 | Network impact | Deterministic propagation of a chosen cut through aircraft rotations on the decision-time snapshot. It separates delay removed with the cancelled legs, changes on continuing flights, continuity warnings and remaining route frequency. | Supporting; modelled expectations, not outcomes |
 | Delay forecast | Day-ahead (H0) and in-day forecasts with calibrated intervals. H0 uses only the schedule and 28 days of history, so it does not react to same-day events. | Supporting; limits are stated in each response |
 | Network reconstruction | Infers aircraft rotations at the decision cutoff when assignments are masked. The reliability of each inference is measured. | Supporting |
-| Recovery search | Experimental network recovery with a hold-out noise test, two-sided stress tests and a hard deadline. It often abstains with `NO_IMPROVEMENT` or `BUDGET_EXHAUSTED`. | Experimental |
+| Recovery search | Experimental network recovery with a hold-out noise test, two-sided stress tests and a cooperative time budget (checked between evaluation chunks and stages; overrun bounded by one stage, not preemptive). It often abstains with `NO_IMPROVEMENT` or `BUDGET_EXHAUSTED`. | Experimental |
 | Review log | Controller selections are recorded locally with request, snapshot and contract identifiers. | Local only |
 
 **Out of scope with current data:**
@@ -32,25 +32,10 @@ way everywhere.
 
 ## Architecture
 
-```
-confidential workspace (local, not synced)          this repository (code only)
-  canonical legs, features, events  ───────────►   packages/data   aeronexus_data   data access, readiness checks
-  cost registry, crew/curfew files  ───────────►   packages/core   aeronexus_core   CoreService façade (contract 1.0.7)
-  models/serving + MANIFEST.json    ───────────►     adapters · allocation · costs · forecast · network · recovery
-                                                    · verification · contracts
-                                                   apps/api        FastAPI  /v1/* (operations.py)
-                                                   apps/occ        Next.js console  /operations
-```
-
-- **Contracts** (`packages/core/aeronexus_core/contracts`): typed requests and responses, and an exported
-  acceptance contract.
-- **Fail closed:**
-  - A missing or tampered serving bundle (see `forecast/bundle.py`) makes the model capabilities report
-    `MODEL_UNAVAILABLE`.
-  - Missing data makes the API report not ready.
-  - Neither case falls back to synthetic data.
-- **Shared compute slot:** core calculations take a machine-wide resource slot. When it is busy, the API returns
-  `503 CORE_BUSY`; historical read-only views stay available.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data flow, the allocation algorithm and its verification,
+the supporting capabilities, the safety and confidentiality model, the pipelines and the test map.
+The operations API contract is generated at [docs/api/operations-openapi.json](docs/api/operations-openapi.json)
+(no data needed to read it).
 
 ## Stack
 
@@ -61,82 +46,88 @@ TanStack Query, Vitest, Playwright.
 
 ```
 apps/api              FastAPI service (operations routes in aeronexus_api/operations*.py)
-apps/occ              OCC console (operations UI under src/app/operations, components/operations)
+apps/occ              OCC console (operations UI under src/app/operations, src/components/operations)
 packages/core         aeronexus_core engine
 packages/data         aeronexus_data: confidential-root resolution and canonical data access
+pipelines/            offline ingestion, training, serving-bundle and evaluation jobs (confidential root only)
 tests/core            core unit, adversarial, deadline, bundle and verification tests (hand-written fixtures)
+tests/pipelines       watchdog, ingestion-schema and evaluation-summary tests (no data)
 tests/test_operations_real.py   API acceptance suite (needs the local confidential workspace)
-scripts/run_operations.py       local launcher (API :8000 + console :3000)
+scripts/run_operations.py       local launcher (API + console)
 scripts/benchmark_operations.py serial latency benchmark against the running services
 scripts/OPERATIONS.md           operator runbook
-docs/                 design specs, ADRs, earlier prototype documents
-packages/datagen, packages/ml, configs, render.yaml   legacy synthetic prototype (see below)
+docs/ARCHITECTURE.md  technical guide;  docs/api  generated API contract;  docs/adr  decisions
+LEGACY.md, docs/legacy          register and archive of the earlier synthetic prototype
 ```
 
-## Setup
+## Onboarding without confidential data
+
+Collaborators can install, run the tests and read the API contract with no airline data:
 
 ```powershell
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+.venv/Scripts/python.exe -m pytest                     # real-data tests skip when the workspace is absent
 Set-Location apps/occ
 npm ci
+npm run verify                                         # typecheck + lint + unit tests
 ```
 
-## Confidential data configuration
+Pipelines additionally need `requirements-pipelines.txt` (pinned research stack) and the confidential workspace.
+
+## Configuration
 
 The airline data and everything derived from it stay outside this repository and outside cloud-synced folders.
-Copy `.env.example` to `.env` and set:
+Copy `.env.example` to `.env`; it documents every variable. The main ones:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `AERONEXUS_CONFIDENTIAL_ROOT` | `%USERPROFILE%/AeroNexus-Confidential` | Root holding `data/canonical`, `data/features`, `reports/eda`, `handoff/phase2`, `models/serving`, logs and the review database |
-| `AERONEXUS_CORS` / `AERONEXUS_CORS_REGEX` | localhost origins | Allowed browser origins |
-| `AERONEXUS_WRITE_KEY` | unset | When set, write routes need header `X-AeroNexus-Key` |
-| `NEXT_PUBLIC_API_URL` | unset (proxy to local API) | Console API origin |
+| `AERONEXUS_CONFIDENTIAL_ROOT` | `%USERPROFILE%/AeroNexus-Confidential` | Root holding canonical data, features, events, serving models, logs and the review database |
+| `AERONEXUS_API_PORT` / `AERONEXUS_CONSOLE_PORT` | `8000` / `3000` | Launcher ports (the API always binds to 127.0.0.1) |
+| `AERONEXUS_CONSOLE_HOST` | `127.0.0.1` | Console bind host; non-loopback also needs `--expose-console` and allowed origins |
+| `AERONEXUS_CONSOLE_MODE` | `dev` | `prod` builds once (`--rebuild` to force) and runs `next start` |
+| `AERONEXUS_ALLOWED_ORIGINS` | empty | Extra exact browser origins the API accepts |
+| `AERONEXUS_FULL_ACCEPTANCE` | empty | `1` makes the real-data acceptance suite strict |
 
-If the root or any expected file is missing:
-- `/v1/ready` fails, and `/v1/capabilities` marks the affected capability unavailable with a reason.
-- Nothing is substituted.
+If the root or any expected file is missing, `/v1/ready` fails and `/v1/capabilities` marks the affected
+capability unavailable with a reason. Nothing is substituted.
 
 ## Start
 
 ```powershell
-.venv/Scripts/python.exe scripts/run_operations.py
+.venv/Scripts/python.exe scripts/run_operations.py                       # development console
+.venv/Scripts/python.exe scripts/run_operations.py --console-mode prod    # production build of the console
 ```
 
-Open <http://127.0.0.1:3000/operations>. The service health check is at <http://127.0.0.1:8000/v1/health>.
-Everything binds to localhost only. `scripts/OPERATIONS.md` covers ports, stopping, logs and troubleshooting.
+Open <http://127.0.0.1:3000/operations>; API health is at <http://127.0.0.1:8000/v1/health>. By default
+everything binds to localhost. `scripts/OPERATIONS.md` covers ports, exposure, stopping, logs and troubleshooting.
+Exposing the console on a network requires access control in front of it (VPN or internal proxy); the API itself
+never leaves loopback.
 
 ## Tests
 
 ```powershell
-.venv/Scripts/python.exe -m pytest tests/core                          # core, no confidential data needed
-.venv/Scripts/python.exe -m pytest tests/test_operations_real.py       # needs the confidential workspace
-$env:AERONEXUS_FULL_ACCEPTANCE = "1"                                   # strict: real forecast/simulation/recovery required
+.venv/Scripts/python.exe -m pytest tests/core tests/pipelines tests/test_operations_config.py tests/test_import_boundary.py
+.venv/Scripts/python.exe -m pytest tests/test_operations_real.py         # needs the confidential workspace
+$env:AERONEXUS_FULL_ACCEPTANCE = "1"                                     # strict: real forecast/simulation/recovery required
 Set-Location apps/occ
-npm run verify                                                         # typecheck + lint + unit tests
 node node_modules/@playwright/test/cli.js test --config playwright.operations.config.ts   # needs running services
 ```
 
-The core tests use small hand-written fixtures. They test logic only and are not presented as evidence.
+Test fixtures are small and hand-written. They test logic only and are not presented as evidence.
 
 ## Model serving
 
-- **Version pins:** `models/serving/CURRENT.json` in the confidential root pins the model and calibration versions.
-- **Integrity:** `MANIFEST.json` records the SHA-256 of every required serving file.
-- **Commands:**
-  - Verify the bundle: `python -m aeronexus_core.forecast.bundle --verify`.
-  - Write a new manifest: `--write`. Run it only after you have checked the new artifacts.
-- **On failure:** a failed check disables forecasting and the reconstruction card. The rest of the service keeps
-  working.
+- `models/serving/CURRENT.json` in the confidential root pins the model and calibration versions; `MANIFEST.json`
+  records the SHA-256 of every required file.
+- Verify: `python -m aeronexus_core.forecast.bundle --verify`. Write a new manifest with `--write` only after the
+  new artifacts have been checked.
+- A failed check disables forecasting and the reconstruction card; the rest of the service keeps working.
 
 ## Benchmarks
 
 With the services running, `scripts/benchmark_operations.py --require-full` measures serial real-data latency per
-route.
-
-Timing depends on the machine and on concurrent load. Full-network recovery sits close to its 5 s budget and often
-abstains with `BUDGET_EXHAUSTED`. Measured results are kept in the confidential workspace, not in this repository.
+route. Timing depends on the machine and concurrent load. Measured results stay in the confidential workspace.
 
 ## Capabilities and limits
 
@@ -152,14 +143,14 @@ abstains with `BUDGET_EXHAUSTED`. Measured results are kept in the confidential 
 ## Contributing
 
 - Branch from `main` and keep commits focused.
-- Run `pytest tests/core` and `npm run verify` before proposing changes.
-- Never add airline data, derived tables, models, logs, screenshots or cost values to this repository. Before every
-  commit, check `git status` against `.gitignore`.
+- Run the data-free test set above and `npm run verify` before proposing changes. After changing operations
+  routes, regenerate the contract with `python scripts/export_openapi.py --operations` (a test fails if it is stale).
+- Never add airline data, derived tables, models, logs, screenshots, cost values, raw column names or source labels
+  to this repository. Check `git status` against `.gitignore` before every commit.
 
-## Legacy synthetic prototype (September 2026)
+## Legacy synthetic prototype
 
-`packages/datagen`, `packages/ml`, `configs/`, `render.yaml` and `docs/AeroNexus_Implementation_Plan.md` belong to
-an earlier prototype. It was built on a seeded synthetic network before the airline data was available.
-
-That prototype's results came from synthetic data. They are not evidence for the current system and are not used
-in submission material. The code stays in place for history and is not part of the real-data product.
+An earlier prototype was built on a seeded synthetic network before the airline data was available. Its code is
+kept unchanged for history and is registered in [LEGACY.md](LEGACY.md); its documents are archived in
+`docs/legacy`. Its results came from synthetic data and are not evidence for the current system. A test enforces
+that no product code imports it.

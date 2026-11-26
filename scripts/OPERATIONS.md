@@ -10,7 +10,7 @@ From the AeroNexus checkout in PowerShell:
 
 Open [Disruption control](http://127.0.0.1:3000/operations). See [API health](http://127.0.0.1:8000/v1/health), [readiness](http://127.0.0.1:8000/v1/ready) and the local [OpenAPI document](http://127.0.0.1:8000/openapi.json).
 
-The launcher refuses occupied ports. Set `--console-port 3001` or `--api-port 8001` to change ports. Ctrl+C stops both services when started in a terminal. For a hidden launch, create the job's `.stop` file in the confidential `runs` directory. The supervisor log gives the job name. Service logs are in `logs/product` in the same confidential root.
+The launcher refuses occupied ports. Ports, console host and console mode also read `AERONEXUS_API_PORT`, `AERONEXUS_CONSOLE_PORT`, `AERONEXUS_CONSOLE_HOST` and `AERONEXUS_CONSOLE_MODE` (see `.env.example`). `--console-mode prod` builds the console once (`--rebuild` forces a new build) and serves it with `next start`. A non-loopback `--console-host` requires `--expose-console` and matching `AERONEXUS_ALLOWED_ORIGINS`; the API stays on 127.0.0.1 and access control must come from the network in front of the console. Set `--console-port 3001` or `--api-port 8001` to change ports. Ctrl+C stops both services when started in a terminal. For a hidden launch, create the job's `.stop` file in the confidential `runs` directory. The supervisor log gives the job name. Service logs are in `logs/product` in the same confidential root.
 
 Core calculations share a compute slot with research and require machine-wide memory headroom. If the service reports a busy slot or insufficient headroom, retry after the active research job ends. Historical read-only views stay available.
 
@@ -48,4 +48,4 @@ With the local services already running, execute `.venv/Scripts/python.exe scrip
 
 Run browser tests while the local console is running. Set `OCC_OPERATIONS_URL` for alternate ports and `OCC_CHROMIUM_EXECUTABLE` to an installed compatible Chrome or Chromium when the pinned Playwright browser is unavailable offline. The suite disables screenshots, traces and videos. Any error context stays in confidential product logs.
 
-If canonical readiness fails, check the configured root and expected files. If a core method is unavailable, confirm the local core update and restart the services. The historical cloud deployment configs remain in the checkout for the separate legacy demo.
+If canonical readiness fails, check the configured root and expected files. If a core method is unavailable, confirm the local core update and restart the services.

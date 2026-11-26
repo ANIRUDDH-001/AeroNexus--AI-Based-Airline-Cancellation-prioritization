@@ -115,7 +115,7 @@ pre-ranker, "what IndiGo OCC would do" view, score term, and/or the simulator's 
 
 **P5 Engine on real data.** Real-day `Instance` builder (planned schedule incl. reconstructed cancelled legs,
 UTC → minutes from day start, overnight legs, tails' first positions); IndiGo cost objective replacing the NIS
-placeholder terms (every term traceable to a `Data_Indigo.pdf` row or a measured statistic); constraints
+placeholder terms (every term traceable to a row of the supplied cost-parameter document or a measured statistic); constraints
 limited to what data supports (aircraft continuity, minimum turn from measured percentiles per station/type,
 curfews, max delay 5:00, cancel-close-to-now); crew and passenger-connection terms and generators deleted;
 G2 model roles wired in. Performance engineering for the full day: profile, cache tail locations, incremental

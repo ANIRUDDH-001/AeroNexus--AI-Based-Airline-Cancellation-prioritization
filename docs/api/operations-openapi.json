@@ -1,0 +1,1137 @@
+{
+ "components": {
+  "schemas": {
+   "AllocationInput": {
+    "additionalProperties": false,
+    "properties": {
+     "alternatives_mode": {
+      "default": "plans",
+      "enum": [
+       "plans",
+       "values",
+       "allocations"
+      ],
+      "title": "Alternatives Mode",
+      "type": "string"
+     },
+     "as_of_utc": {
+      "format": "date-time",
+      "title": "As Of Utc",
+      "type": "string"
+     },
+     "cost_interpretation_id": {
+      "default": "o1_cancel_family_v1",
+      "pattern": "^o1_cancel_family_v1$",
+      "title": "Cost Interpretation Id",
+      "type": "string"
+     },
+     "cut_target": {
+      "maximum": 3000.0,
+      "minimum": 0.0,
+      "title": "Cut Target",
+      "type": "integer"
+     },
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "eligible_unit_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "maxLength": 160,
+         "minLength": 1,
+         "type": "string"
+        },
+        "maxItems": 3000,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Eligible Unit Ids"
+     },
+     "end_minute": {
+      "maximum": 1440.0,
+      "minimum": 0.0,
+      "title": "End Minute",
+      "type": "integer"
+     },
+     "excluded_unit_ids": {
+      "items": {
+       "maxLength": 160,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 300,
+      "title": "Excluded Unit Ids",
+      "type": "array"
+     },
+     "mandatory_unit_ids": {
+      "items": {
+       "maxLength": 160,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 300,
+      "title": "Mandatory Unit Ids",
+      "type": "array"
+     },
+     "start_minute": {
+      "maximum": 1440.0,
+      "minimum": 0.0,
+      "title": "Start Minute",
+      "type": "integer"
+     },
+     "station": {
+      "pattern": "^[A-Z0-9]{3,4}$",
+      "title": "Station",
+      "type": "string"
+     },
+     "tie_break": {
+      "default": "unit_id",
+      "enum": [
+       "unit_id",
+       "latest_departure_first"
+      ],
+      "title": "Tie Break",
+      "type": "string"
+     },
+     "unit_type": {
+      "$ref": "#/components/schemas/AllocationUnitType",
+      "default": "CYCLE"
+     }
+    },
+    "required": [
+     "day",
+     "as_of_utc",
+     "station",
+     "start_minute",
+     "end_minute",
+     "cut_target"
+    ],
+    "title": "AllocationInput",
+    "type": "object"
+   },
+   "AllocationUnitType": {
+    "enum": [
+     "CYCLE",
+     "LEG"
+    ],
+    "title": "AllocationUnitType",
+    "type": "string"
+   },
+   "ControllerSelection": {
+    "additionalProperties": false,
+    "properties": {
+     "note": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Note",
+      "type": "string"
+     },
+     "rank": {
+      "maximum": 3.0,
+      "minimum": 1.0,
+      "title": "Rank",
+      "type": "integer"
+     },
+     "result_request_id": {
+      "pattern": "^[a-f0-9]{32}$",
+      "title": "Result Request Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "result_request_id",
+     "rank"
+    ],
+    "title": "ControllerSelection",
+    "type": "object"
+   },
+   "DecisionInput": {
+    "additionalProperties": false,
+    "properties": {
+     "as_of_utc": {
+      "format": "date-time",
+      "title": "As Of Utc",
+      "type": "string"
+     },
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     }
+    },
+    "required": [
+     "day",
+     "as_of_utc"
+    ],
+    "title": "DecisionInput",
+    "type": "object"
+   },
+   "ForecastInput": {
+    "additionalProperties": false,
+    "properties": {
+     "as_of_utc": {
+      "format": "date-time",
+      "title": "As Of Utc",
+      "type": "string"
+     },
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "leg_ids": {
+      "items": {
+       "maxLength": 160,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 40,
+      "minItems": 1,
+      "title": "Leg Ids",
+      "type": "array"
+     },
+     "use_inferred_tails": {
+      "default": false,
+      "title": "Use Inferred Tails",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "day",
+     "as_of_utc",
+     "leg_ids"
+    ],
+    "title": "ForecastInput",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "RecoveryInput": {
+    "additionalProperties": false,
+    "properties": {
+     "as_of_utc": {
+      "format": "date-time",
+      "title": "As Of Utc",
+      "type": "string"
+     },
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "end_minute": {
+      "maximum": 1440.0,
+      "minimum": 0.0,
+      "title": "End Minute",
+      "type": "integer"
+     },
+     "start_minute": {
+      "maximum": 1440.0,
+      "minimum": 0.0,
+      "title": "Start Minute",
+      "type": "integer"
+     },
+     "station": {
+      "pattern": "^[A-Z0-9]{3,4}$",
+      "title": "Station",
+      "type": "string"
+     }
+    },
+    "required": [
+     "day",
+     "as_of_utc",
+     "station",
+     "start_minute",
+     "end_minute"
+    ],
+    "title": "RecoveryInput",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "AeroNexus Operations",
+  "version": "1.0.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/v1/aircraft": {
+   "get": {
+    "operationId": "aircraft_v1_aircraft_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Day",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "tail",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 24,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tail"
+      }
+     },
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 24,
+       "title": "Search",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Aircraft"
+   }
+  },
+  "/v1/allocate": {
+   "post": {
+    "operationId": "allocation_v1_allocate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AllocationInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Allocation"
+   }
+  },
+  "/v1/allocation-impact": {
+   "post": {
+    "operationId": "allocation_impact_v1_allocation_impact_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "result_request_id",
+      "required": true,
+      "schema": {
+       "pattern": "^[a-f0-9]{32}$",
+       "title": "Result Request Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "rank",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "maximum": 3,
+       "minimum": 1,
+       "title": "Rank",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AllocationInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Allocation Impact"
+   }
+  },
+  "/v1/candidates": {
+   "post": {
+    "operationId": "candidates_v1_candidates_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AllocationInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Candidates"
+   }
+  },
+  "/v1/capabilities": {
+   "get": {
+    "operationId": "capabilities_v1_capabilities_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Capabilities"
+   }
+  },
+  "/v1/controller-decision": {
+   "post": {
+    "operationId": "controller_decision_v1_controller_decision_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ControllerSelection"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Controller Decision"
+   }
+  },
+  "/v1/events": {
+   "get": {
+    "operationId": "events_v1_events_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Events"
+   }
+  },
+  "/v1/flights": {
+   "get": {
+    "operationId": "flights_v1_flights_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Day",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "station",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^[A-Z0-9]{3,4}$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Station"
+      }
+     },
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 30,
+       "title": "Search",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cancelled",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Cancelled",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 25,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "schedule",
+       "pattern": "^(schedule|delay)$",
+       "title": "Sort",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Flights"
+   }
+  },
+  "/v1/forecast": {
+   "post": {
+    "operationId": "forecast_v1_forecast_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ForecastInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Forecast"
+   }
+  },
+  "/v1/health": {
+   "get": {
+    "operationId": "health_v1_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
+   }
+  },
+  "/v1/models": {
+   "get": {
+    "operationId": "model_metadata_v1_models_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Model Metadata"
+   }
+  },
+  "/v1/overview": {
+   "get": {
+    "operationId": "operations_overview_v1_overview_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Day",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Operations Overview"
+   }
+  },
+  "/v1/quality": {
+   "get": {
+    "operationId": "quality_v1_quality_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Day",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Quality"
+   }
+  },
+  "/v1/ready": {
+   "get": {
+    "operationId": "ready_v1_ready_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ready"
+   }
+  },
+  "/v1/reconstruct": {
+   "post": {
+    "operationId": "reconstruct_v1_reconstruct_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DecisionInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reconstruct"
+   }
+  },
+  "/v1/recovery": {
+   "post": {
+    "operationId": "recovery_v1_recovery_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecoveryInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Recovery"
+   }
+  },
+  "/v1/reliability": {
+   "get": {
+    "operationId": "reliability_v1_reliability_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Reliability"
+   }
+  },
+  "/v1/replay": {
+   "get": {
+    "operationId": "replay_v1_replay_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Day",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "as_of_utc",
+      "required": true,
+      "schema": {
+       "format": "date-time",
+       "title": "As Of Utc",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "station",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^[A-Z0-9]{3,4}$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Station"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 25,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Replay"
+   }
+  },
+  "/v1/research": {
+   "get": {
+    "operationId": "research_v1_research_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "topic",
+      "required": false,
+      "schema": {
+       "default": "readiness",
+       "title": "Topic",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Research"
+   }
+  },
+  "/v1/stations/{station}": {
+   "get": {
+    "operationId": "station_detail_v1_stations__station__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "station",
+      "required": true,
+      "schema": {
+       "pattern": "^[A-Z0-9]{3,4}$",
+       "title": "Station",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Day",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Station Detail"
+   }
+  }
+ }
+}

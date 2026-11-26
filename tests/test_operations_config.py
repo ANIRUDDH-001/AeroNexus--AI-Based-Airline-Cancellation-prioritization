@@ -25,3 +25,16 @@ def test_loopback_requires_known_port_and_bare_origin():
     assert not loopback("http://127.0.0.1:3001", {3000})
     assert not loopback("http://evil.example:3000", {3000})
     assert not loopback("http://127.0.0.1:3000/x", {3000})
+
+
+def test_exported_operations_openapi_is_current():
+    """docs/api/operations-openapi.json is the collaborator-facing contract; regenerate with
+    `python scripts/export_openapi.py --operations`."""
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "export_openapi.py"
+    spec = importlib.util.spec_from_file_location("export_openapi", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.main(["--operations", "--check"]) == 0

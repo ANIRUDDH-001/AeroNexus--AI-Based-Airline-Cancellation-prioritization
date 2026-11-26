@@ -1,4 +1,4 @@
-"""ST-03: recovery hard-deadline enforcement and stage instrumentation, measured with slow-path stubs.
+"""ST-03: recovery cooperative-deadline enforcement (overrun bounded by one chunk/stage) and stage instrumentation, measured with slow-path stubs.
 
 Exposure model being tested: the search checks the deadline between stages and between per-tail chunks; a single
 already-started simulation call is not interruptible, so the worst-case overrun is bounded by ONE stage duration.
