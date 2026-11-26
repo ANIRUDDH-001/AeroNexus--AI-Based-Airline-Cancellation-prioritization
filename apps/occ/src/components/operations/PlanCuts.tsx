@@ -338,12 +338,15 @@ const impactRows: [string, string, number][] = [
   ["legs_dep_delay_gt15", "Departures over 15 min late", 1], ["otp15_share", "Departures within 15 min (%)", 100],
 ];
 
+// Same rule as the simulator's totals: an early departure counts as zero delay, not negative delay.
+const late = (m: number | null | undefined) => Math.max(m ?? 0, 0);
+
 function ImpactDrawer({ response, input, plan, canSimulate }: { response: Envelope<Allocation>; input: AllocationInput; plan: Plan; canSimulate: boolean }) {
   const impact = useMutation({ mutationFn: () => getOperations<Impact>(
     `allocation-impact?rank=${plan.rank}&result_request_id=${encodeURIComponent(response.request_id)}`, undefined, input) });
   const d = impact.data?.data;
-  const removed = d?.affected_legs.filter((l) => l.cancelled_by_action).reduce((s, l) => s + (l.baseline_dep_delay ?? 0), 0);
-  const continuing = d?.affected_legs.filter((l) => !l.cancelled_by_action).reduce((s, l) => s + ((l.scenario_dep_delay ?? 0) - (l.baseline_dep_delay ?? 0)), 0);
+  const removed = d?.affected_legs.filter((l) => l.cancelled_by_action).reduce((s, l) => s + late(l.baseline_dep_delay), 0);
+  const continuing = d?.affected_legs.filter((l) => !l.cancelled_by_action).reduce((s, l) => s + late(l.scenario_dep_delay) - late(l.baseline_dep_delay), 0);
   const complete = d ? d.affected_legs.length >= d.affected_leg_count : false;
   return <div className="drawer">
     <h3>Network impact of this plan</h3>
