@@ -58,8 +58,13 @@ def utc_start(day: date) -> datetime:
 
 def confidential_root() -> Path:
     root = Path(os.environ.get("AERONEXUS_CONFIDENTIAL_ROOT", Path.home() / "AeroNexus-Confidential")).resolve()
-    checkout = Path(__file__).resolve().parents[4]
+    checkout = Path(__file__).resolve().parents[3]
     excluded = [checkout, *[Path(p).resolve() for k, p in os.environ.items() if k.lower().startswith("onedrive")]]
+    # The folder holding the checkout is treated as the code workspace (it may be cloud-synced) unless it is the
+    # home directory or one of its ancestors, so a clone placed directly under home can still use the default root.
+    home = Path.home().resolve()
+    if checkout.parent != home and not home.is_relative_to(checkout.parent):
+        excluded.append(checkout.parent)
     if any(root.is_relative_to(p) for p in excluded):
         raise ValueError("Configure a confidential root outside the code workspace and synced folders.")
     return root
