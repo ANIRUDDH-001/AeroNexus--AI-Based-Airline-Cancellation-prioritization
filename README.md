@@ -56,6 +56,9 @@ tests/test_operations_real.py   API acceptance suite (needs the local confidenti
 scripts/run_operations.py       local launcher (API + console)
 scripts/benchmark_operations.py serial latency benchmark against the running services
 scripts/OPERATIONS.md           operator runbook
+scripts/publication_scan.py     pre-commit publication gate (restricted terms loaded from the confidential root)
+research/                       research guide, historical scripts, sanitised aggregate results, ledger
+Dockerfile                      operations API image (no data inside; mount the confidential root)
 docs/ARCHITECTURE.md  technical guide;  docs/api  generated API contract;  docs/adr  decisions
 LEGACY.md, docs/legacy          register and archive of the earlier synthetic prototype
 ```
@@ -82,7 +85,7 @@ Copy `.env.example` to `.env`; it documents every variable. The main ones:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `AERONEXUS_CONFIDENTIAL_ROOT` | `%USERPROFILE%/AeroNexus-Confidential` | Root holding canonical data, features, events, serving models, logs and the review database |
+| `AERONEXUS_CONFIDENTIAL_ROOT` | `~/AeroNexus-Confidential` | Root holding canonical data, features, events, serving models, logs and the review database |
 | `AERONEXUS_API_PORT` / `AERONEXUS_CONSOLE_PORT` | `8000` / `3000` | Launcher ports (the API always binds to 127.0.0.1) |
 | `AERONEXUS_CONSOLE_HOST` | `127.0.0.1` | Console bind host; non-loopback also needs `--expose-console` and allowed origins |
 | `AERONEXUS_CONSOLE_MODE` | `dev` | `prod` builds once (`--rebuild` to force) and runs `next start` |
@@ -105,6 +108,28 @@ Open <http://127.0.0.1:3000/operations>; API health is at <http://127.0.0.1:8000
 everything binds to localhost. `scripts/OPERATIONS.md` covers ports, exposure, stopping, logs and troubleshooting.
 Exposing the console on a network requires access control in front of it (VPN or internal proxy); the API itself
 never leaves loopback.
+
+### Container (operations API only)
+
+```powershell
+docker build -t aeronexus-ops .
+docker run --rm -p 127.0.0.1:8000:8000 -v "$HOME/AeroNexus-Confidential:/data/confidential" aeronexus-ops
+```
+
+The image contains code only. Without the mount it starts and reports every operation `NOT_READY` (`/v1/ready` → 503).
+The compute-slot lock is not shared between a container (fcntl on the bind mount) and host processes (msvcrt on
+Windows), so do not run heavy host pipelines against the same root while the container serves.
+
+### Capability statuses
+
+`/v1/capabilities` reports each method from what is actually loaded:
+- `CONNECTED`: the capability is `AVAILABLE`.
+- `DEGRADED`: the capability is `PARTIAL`; it runs, with the stated limitation.
+- `UNAVAILABLE`: the required artifact is missing, for example costs or the simulation model.
+- `NOT_READY`: the core is not loaded.
+
+Forecast is `AVAILABLE` only when the hybrid model, the day-ahead model, both calibrations and the history are all
+present. Cut allocation, cost semantics and recovery need the cost file.
 
 ## Tests
 
@@ -141,6 +166,7 @@ route. Timing depends on the machine and concurrent load. Measured results stay 
 - Forecast confidence is a configured evidence label, not a calibrated probability.
 - Impact figures are model expectations on a reconstructed network, not observed outcomes.
 - Evaluation so far is retrospective. Prospective validation and an OCC shadow pilot are the next step.
+- Research history, the model comparison register and negative results: [research/README.md](research/README.md).
 
 ## Contributing
 

@@ -1,0 +1,901 @@
+{
+ "runs": [
+  {
+   "day": "2026-01-14",
+   "asof_h_ist": 5,
+   "future_legs": 2272,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 359,
+    "none": 1348,
+    "inferred_ge_thr": 565
+   },
+   "future_legs_in_chains": 924,
+   "inferred_applied": 566,
+   "cycles_generated": 291,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 211,
+   "unchained_future_legs": 1348,
+   "unchained_reverse_route_pairs": 578,
+   "oracle_reproduction": {
+    "legs": 914,
+    "mae_min": 1.886,
+    "share_within_1min": 0.9792,
+    "seconds": 1.2
+   },
+   "exact_single_screen_seconds_S4": 0.329,
+   "hindsight_positive_singles": [
+    {
+     "exante_ratio_A": 0.1631,
+     "exante_rank_of_singles": 2,
+     "n_singles": 291,
+     "stress_ratio_X": 0.4066,
+     "hindsight_ratio": 1.3463
+    },
+    {
+     "exante_ratio_A": -0.002,
+     "exante_rank_of_singles": 58,
+     "n_singles": 291,
+     "stress_ratio_X": 0.0159,
+     "hindsight_ratio": 1.4687
+    },
+    {
+     "exante_ratio_A": 0.0607,
+     "exante_rank_of_singles": 42,
+     "n_singles": 291,
+     "stress_ratio_X": 0.0946,
+     "hindsight_ratio": 1.079
+    },
+    {
+     "exante_ratio_A": 0.0512,
+     "exante_rank_of_singles": 61,
+     "n_singles": 291,
+     "stress_ratio_X": 0.1171,
+     "hindsight_ratio": 1.0383
+    }
+   ],
+   "stress_best_single_ratio_X": 0.7034,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 291,
+   "n_multi_cycle_subsets": 38,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 4,
+    "X": 0
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.064,
+    "p90": 0.1995,
+    "p99": 0.4877,
+    "p100": 0.685
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.0058,
+    "p90": 0.5523,
+    "p99": 1.0424,
+    "p100": 1.4687
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.685,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 1.4687,
+   "share_singles_with_positive_saving_A": 0.9725,
+   "deterministic_vs_A_saving_corr": 0.7945,
+   "search_vs_holdout_net_corr": 0.997,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.034,
+    "p90": 2.8927,
+    "p99": 39.849,
+    "p100": 120.6262
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3549,
+    "p90": 0.6487,
+    "p99": 0.6776,
+    "p100": 0.6809
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.0,
+    "p99": 1.0,
+    "p100": 1.0
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": true,
+    "X": false
+   }
+  },
+  {
+   "day": "2026-01-14",
+   "asof_h_ist": 12,
+   "future_legs": 1473,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 321,
+    "inferred_ge_thr": 419,
+    "none": 733
+   },
+   "future_legs_in_chains": 740,
+   "inferred_applied": 424,
+   "cycles_generated": 189,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 109,
+   "unchained_future_legs": 733,
+   "unchained_reverse_route_pairs": 291,
+   "oracle_reproduction": {
+    "legs": 727,
+    "mae_min": 2.25,
+    "share_within_1min": 0.9766,
+    "seconds": 0.8
+   },
+   "exact_single_screen_seconds_S4": 0.211,
+   "hindsight_positive_singles": [
+    {
+     "exante_ratio_A": 0.456,
+     "exante_rank_of_singles": 18,
+     "n_singles": 189,
+     "stress_ratio_X": 0.5161,
+     "hindsight_ratio": 1.0368
+    },
+    {
+     "exante_ratio_A": 0.7816,
+     "exante_rank_of_singles": 7,
+     "n_singles": 189,
+     "stress_ratio_X": 0.816,
+     "hindsight_ratio": 1.0221
+    },
+    {
+     "exante_ratio_A": 0.1631,
+     "exante_rank_of_singles": 17,
+     "n_singles": 189,
+     "stress_ratio_X": 0.4066,
+     "hindsight_ratio": 1.3463
+    },
+    {
+     "exante_ratio_A": 0.7651,
+     "exante_rank_of_singles": 5,
+     "n_singles": 189,
+     "stress_ratio_X": 0.7767,
+     "hindsight_ratio": 1.0059
+    }
+   ],
+   "stress_best_single_ratio_X": 0.9864,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 189,
+   "n_multi_cycle_subsets": 3,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 4,
+    "X": 0
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.1158,
+    "p90": 0.4642,
+    "p99": 0.914,
+    "p100": 0.955
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.1195,
+    "p90": 0.6589,
+    "p99": 1.0238,
+    "p100": 1.3463
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.955,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 1.3463,
+   "share_singles_with_positive_saving_A": 1.0,
+   "deterministic_vs_A_saving_corr": 0.9486,
+   "search_vs_holdout_net_corr": 0.997,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.0,
+    "p90": 1.0088,
+    "p99": 4.3727,
+    "p100": 38.9882
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3468,
+    "p90": 0.6592,
+    "p99": 0.6797,
+    "p100": 0.6809
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.0,
+    "p99": 1.0,
+    "p100": 1.0
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": true,
+    "X": false
+   }
+  },
+  {
+   "day": "2026-01-28",
+   "asof_h_ist": 5,
+   "future_legs": 2268,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 357,
+    "none": 1320,
+    "inferred_ge_thr": 591
+   },
+   "future_legs_in_chains": 948,
+   "inferred_applied": 591,
+   "cycles_generated": 306,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 226,
+   "unchained_future_legs": 1320,
+   "unchained_reverse_route_pairs": 570,
+   "oracle_reproduction": {
+    "legs": 948,
+    "mae_min": 0.432,
+    "share_within_1min": 0.9958,
+    "seconds": 1.2
+   },
+   "exact_single_screen_seconds_S4": 0.423,
+   "hindsight_positive_singles": [
+    {
+     "exante_ratio_A": 0.0289,
+     "exante_rank_of_singles": 45,
+     "n_singles": 306,
+     "stress_ratio_X": 0.0947,
+     "hindsight_ratio": 1.0057
+    },
+    {
+     "exante_ratio_A": 0.1515,
+     "exante_rank_of_singles": 30,
+     "n_singles": 306,
+     "stress_ratio_X": 0.2827,
+     "hindsight_ratio": 1.3879
+    }
+   ],
+   "stress_best_single_ratio_X": 0.6998,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 306,
+   "n_multi_cycle_subsets": 50,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 2,
+    "X": 0
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.0558,
+    "p90": 0.1621,
+    "p99": 0.3545,
+    "p100": 0.6578
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.0023,
+    "p90": 0.367,
+    "p99": 0.9333,
+    "p100": 1.3879
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.6578,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 1.3879,
+   "share_singles_with_positive_saving_A": 0.9771,
+   "deterministic_vs_A_saving_corr": 0.8318,
+   "search_vs_holdout_net_corr": 0.9976,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.328,
+    "p90": 2.4749,
+    "p99": 29.4097,
+    "p100": 119.3938
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3732,
+    "p90": 0.6689,
+    "p99": 0.6809,
+    "p100": 0.6826
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.0,
+    "p99": 1.0,
+    "p100": 1.0
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": true,
+    "X": false
+   }
+  },
+  {
+   "day": "2026-01-28",
+   "asof_h_ist": 12,
+   "future_legs": 1467,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 338,
+    "inferred_ge_thr": 413,
+    "none": 716
+   },
+   "future_legs_in_chains": 751,
+   "inferred_applied": 414,
+   "cycles_generated": 199,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 119,
+   "unchained_future_legs": 716,
+   "unchained_reverse_route_pairs": 284,
+   "oracle_reproduction": {
+    "legs": 750,
+    "mae_min": 0.662,
+    "share_within_1min": 0.9947,
+    "seconds": 0.9
+   },
+   "exact_single_screen_seconds_S4": 0.223,
+   "hindsight_positive_singles": [],
+   "stress_best_single_ratio_X": 0.8555,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 199,
+   "n_multi_cycle_subsets": 3,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 0,
+    "X": 0
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.0811,
+    "p90": 0.501,
+    "p99": 0.8161,
+    "p100": 0.8413
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.0143,
+    "p90": 0.59,
+    "p99": 0.8784,
+    "p100": 0.9363
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.8413,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 0.9363,
+   "share_singles_with_positive_saving_A": 0.995,
+   "deterministic_vs_A_saving_corr": 0.9519,
+   "search_vs_holdout_net_corr": 0.9969,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.0,
+    "p90": 1.0871,
+    "p99": 18.0389,
+    "p100": 91.0616
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3684,
+    "p90": 0.6688,
+    "p99": 0.6809,
+    "p100": 0.6809
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.1949,
+    "p99": 1.1949,
+    "p100": 1.1949
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": false,
+    "X": false
+   }
+  },
+  {
+   "day": "2026-02-18",
+   "asof_h_ist": 5,
+   "future_legs": 2213,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 362,
+    "none": 1292,
+    "inferred_ge_thr": 559
+   },
+   "future_legs_in_chains": 921,
+   "inferred_applied": 559,
+   "cycles_generated": 296,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 216,
+   "unchained_future_legs": 1292,
+   "unchained_reverse_route_pairs": 559,
+   "oracle_reproduction": {
+    "legs": 921,
+    "mae_min": 0.024,
+    "share_within_1min": 0.9989,
+    "seconds": 1.2
+   },
+   "exact_single_screen_seconds_S4": 0.365,
+   "hindsight_positive_singles": [],
+   "stress_best_single_ratio_X": 0.8057,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 296,
+   "n_multi_cycle_subsets": 47,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 0,
+    "X": 0
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.0428,
+    "p90": 0.1365,
+    "p99": 0.3622,
+    "p100": 0.6935
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.001,
+    "p90": 0.2282,
+    "p99": 0.5491,
+    "p100": 0.6557
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.6935,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 0.6557,
+   "share_singles_with_positive_saving_A": 0.9764,
+   "deterministic_vs_A_saving_corr": 0.852,
+   "search_vs_holdout_net_corr": 0.9977,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.0719,
+    "p90": 3.2185,
+    "p99": 21.7608,
+    "p100": 27079.8995
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3827,
+    "p90": 0.6742,
+    "p99": 0.6809,
+    "p100": 0.6822
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.1763,
+    "p99": 1.2064,
+    "p100": 1.2078
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": false,
+    "X": false
+   }
+  },
+  {
+   "day": "2026-02-18",
+   "asof_h_ist": 12,
+   "future_legs": 1429,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 346,
+    "none": 661,
+    "inferred_ge_thr": 422
+   },
+   "future_legs_in_chains": 768,
+   "inferred_applied": 422,
+   "cycles_generated": 210,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 130,
+   "unchained_future_legs": 661,
+   "unchained_reverse_route_pairs": 263,
+   "oracle_reproduction": {
+    "legs": 766,
+    "mae_min": 0.066,
+    "share_within_1min": 0.9935,
+    "seconds": 1.0
+   },
+   "exact_single_screen_seconds_S4": 0.233,
+   "hindsight_positive_singles": [],
+   "stress_best_single_ratio_X": 1.187,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 210,
+   "n_multi_cycle_subsets": 7,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 0,
+    "X": 1
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.0695,
+    "p90": 0.3299,
+    "p99": 0.6793,
+    "p100": 0.7327
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.0102,
+    "p90": 0.5596,
+    "p99": 0.838,
+    "p100": 0.972
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.7327,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 0.972,
+   "share_singles_with_positive_saving_A": 1.0,
+   "deterministic_vs_A_saving_corr": 0.9144,
+   "search_vs_holdout_net_corr": 0.9973,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.0,
+    "p90": 1.1749,
+    "p99": 4.5211,
+    "p100": 325.0225
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3797,
+    "p90": 0.6727,
+    "p99": 0.6819,
+    "p100": 0.6832
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.0,
+    "p99": 1.1786,
+    "p100": 1.2007
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": false,
+    "X": true
+   }
+  },
+  {
+   "day": "2026-03-02",
+   "asof_h_ist": 5,
+   "future_legs": 2262,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 340,
+    "none": 1331,
+    "inferred_ge_thr": 591
+   },
+   "future_legs_in_chains": 931,
+   "inferred_applied": 591,
+   "cycles_generated": 307,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 227,
+   "unchained_future_legs": 1331,
+   "unchained_reverse_route_pairs": 583,
+   "oracle_reproduction": {
+    "legs": 920,
+    "mae_min": 0.011,
+    "share_within_1min": 0.9978,
+    "seconds": 1.3
+   },
+   "exact_single_screen_seconds_S4": 0.405,
+   "hindsight_positive_singles": [],
+   "stress_best_single_ratio_X": 0.5686,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 307,
+   "n_multi_cycle_subsets": 52,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 0,
+    "X": 0
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.04,
+    "p90": 0.149,
+    "p99": 0.3518,
+    "p100": 0.3791
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.0,
+    "p90": 0.0109,
+    "p99": 0.5266,
+    "p100": 0.9814
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.3791,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 0.9814,
+   "share_singles_with_positive_saving_A": 0.9739,
+   "deterministic_vs_A_saving_corr": 0.7372,
+   "search_vs_holdout_net_corr": 0.9971,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.2584,
+    "p90": 2.9097,
+    "p99": 67.586,
+    "p100": 3529.1631
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3846,
+    "p90": 0.6537,
+    "p99": 0.6808,
+    "p100": 0.6809
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.0397,
+    "p99": 1.1826,
+    "p100": 1.1985
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": false,
+    "X": false
+   }
+  },
+  {
+   "day": "2026-03-02",
+   "asof_h_ist": 12,
+   "future_legs": 1455,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 330,
+    "none": 700,
+    "inferred_ge_thr": 425
+   },
+   "future_legs_in_chains": 755,
+   "inferred_applied": 425,
+   "cycles_generated": 216,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 136,
+   "unchained_future_legs": 700,
+   "unchained_reverse_route_pairs": 281,
+   "oracle_reproduction": {
+    "legs": 738,
+    "mae_min": 0.037,
+    "share_within_1min": 0.9919,
+    "seconds": 0.8
+   },
+   "exact_single_screen_seconds_S4": 0.245,
+   "hindsight_positive_singles": [],
+   "stress_best_single_ratio_X": 0.9402,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 216,
+   "n_multi_cycle_subsets": 21,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 0,
+    "X": 0
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.062,
+    "p90": 0.3017,
+    "p99": 0.5126,
+    "p100": 0.8825
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.0,
+    "p90": 0.1416,
+    "p99": 0.6343,
+    "p100": 0.8415
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.8825,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 0.8415,
+   "share_singles_with_positive_saving_A": 0.9861,
+   "deterministic_vs_A_saving_corr": 0.8797,
+   "search_vs_holdout_net_corr": 0.9969,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.0969,
+    "p90": 2.3413,
+    "p99": 123.141,
+    "p100": 4417.1329
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3562,
+    "p90": 0.6579,
+    "p99": 0.6809,
+    "p100": 0.6809
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.0,
+    "p99": 1.0,
+    "p100": 1.0
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": false,
+    "X": false
+   }
+  },
+  {
+   "day": "2026-03-03",
+   "asof_h_ist": 5,
+   "future_legs": 2254,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 341,
+    "none": 1305,
+    "inferred_ge_thr": 608
+   },
+   "future_legs_in_chains": 949,
+   "inferred_applied": 608,
+   "cycles_generated": 323,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 243,
+   "unchained_future_legs": 1305,
+   "unchained_reverse_route_pairs": 580,
+   "oracle_reproduction": {
+    "legs": 939,
+    "mae_min": 0.018,
+    "share_within_1min": 0.9968,
+    "seconds": 1.3
+   },
+   "exact_single_screen_seconds_S4": 0.404,
+   "hindsight_positive_singles": [],
+   "stress_best_single_ratio_X": 0.6651,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 323,
+   "n_multi_cycle_subsets": 73,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 0,
+    "X": 0
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.0431,
+    "p90": 0.159,
+    "p99": 0.3681,
+    "p100": 0.5235
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.0,
+    "p90": 0.0058,
+    "p99": 0.3362,
+    "p100": 0.7904
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.5235,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 0.7904,
+   "share_singles_with_positive_saving_A": 0.9814,
+   "deterministic_vs_A_saving_corr": 0.7226,
+   "search_vs_holdout_net_corr": 0.9975,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.6011,
+    "p90": 3.5199,
+    "p99": 36.0269,
+    "p100": 1962.1192
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3434,
+    "p90": 0.6154,
+    "p99": 0.6723,
+    "p100": 0.678
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.0,
+    "p99": 1.0,
+    "p100": 1.0
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": false,
+    "X": false
+   }
+  },
+  {
+   "day": "2026-03-03",
+   "asof_h_ist": 12,
+   "future_legs": 1444,
+   "tail_provenance_future": {
+    "ACTUAL_KNOWN": 337,
+    "none": 711,
+    "inferred_ge_thr": 396
+   },
+   "future_legs_in_chains": 733,
+   "inferred_applied": 396,
+   "cycles_generated": 209,
+   "cycles_rejected": {},
+   "cycles_beyond_quota": 129,
+   "unchained_future_legs": 711,
+   "unchained_reverse_route_pairs": 277,
+   "oracle_reproduction": {
+    "legs": 726,
+    "mae_min": 0.016,
+    "share_within_1min": 0.9959,
+    "seconds": 0.7
+   },
+   "exact_single_screen_seconds_S4": 0.223,
+   "hindsight_positive_singles": [
+    {
+     "exante_ratio_A": 0.0535,
+     "exante_rank_of_singles": 34,
+     "n_singles": 209,
+     "stress_ratio_X": 0.1787,
+     "hindsight_ratio": 1.2145
+    }
+   ],
+   "stress_best_single_ratio_X": 0.9156,
+   "exante_best_single_tail_within_quota": true,
+   "n_single_cycles": 209,
+   "n_multi_cycle_subsets": 16,
+   "n_positive_net": {
+    "A": 0,
+    "B": 0,
+    "det": 0,
+    "oracle": 1,
+    "X": 0
+   },
+   "n_positive_net_on_both_draw_sets": 0,
+   "saving_over_cancel_ratio_singles_A": {
+    "p50": 0.0518,
+    "p90": 0.2044,
+    "p99": 0.4641,
+    "p100": 0.8706
+   },
+   "saving_over_cancel_ratio_singles_oracle": {
+    "p50": 0.0,
+    "p90": 0.2106,
+    "p99": 0.7113,
+    "p100": 1.2145
+   },
+   "breakeven_cancel_cost_multiplier_best_single_A": 0.8706,
+   "breakeven_cancel_cost_multiplier_best_single_oracle": 1.2145,
+   "share_singles_with_positive_saving_A": 1.0,
+   "deterministic_vs_A_saving_corr": 0.8915,
+   "search_vs_holdout_net_corr": 0.9969,
+   "search_vs_holdout_sign_agreement": 1.0,
+   "per_draw_sd_over_mean_saving_A": {
+    "p50": 0.0,
+    "p90": 1.6235,
+    "p99": 12.9688,
+    "p100": 338.5197
+   },
+   "load_factor_share_of_cancel_cost": {
+    "p50": 0.3446,
+    "p90": 0.6383,
+    "p99": 0.6753,
+    "p100": 0.6809
+   },
+   "same_route_pair_joint_over_sum_cancel": {
+    "p50": 1.0,
+    "p90": 1.0,
+    "p99": 1.0,
+    "p100": 1.0
+   },
+   "best_two_tail_combination_net_positive_A": false,
+   "best_single_net_sign": {
+    "A": false,
+    "B": false,
+    "det": false,
+    "oracle": true,
+    "X": false
+   }
+  }
+ ],
+ "S": 32,
+ "seeds": [
+  11,
+  7930
+ ],
+ "interpretation": "experimental_delay_cancel_v1"
+}

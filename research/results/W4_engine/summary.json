@@ -1,0 +1,379 @@
+{
+ "config_hash": "8ad297501ff2a755",
+ "M_TURN": 40,
+ "days": {
+  "2026-03-02": {
+   "tails": 355,
+   "legs": 2081,
+   "date": "2026-03-02",
+   "build_full_s": 0.171,
+   "fidelity": {
+    "legs_depth_ge1": 1726,
+    "forecast_s": 0.029,
+    "engine_MAE": 16.48,
+    "engine_MAE_vs_clipped_obs": 9.96,
+    "engine_bias": 13.08,
+    "phys_MAE": 9.98,
+    "engine_vs_phys_MAE": 7.12,
+    "zero_pred_MAE": 10.39,
+    "engine_forced_cancel": 0,
+    "legs": 2081,
+    "forced_reasons": {}
+   },
+   "fidelity_min_turn_sensitivity_POST_HOC": {
+    "25": {
+     "legs_depth_ge1": 1726,
+     "forecast_s": 0.032,
+     "engine_MAE": 10.01,
+     "engine_MAE_vs_clipped_obs": 3.5,
+     "engine_bias": 3.75,
+     "phys_MAE": 9.98,
+     "engine_vs_phys_MAE": 2.25,
+     "zero_pred_MAE": 10.39,
+     "engine_forced_cancel": 0,
+     "legs": 2081,
+     "forced_reasons": {}
+    },
+    "30": {
+     "legs_depth_ge1": 1726,
+     "forecast_s": 0.032,
+     "engine_MAE": 10.58,
+     "engine_MAE_vs_clipped_obs": 4.07,
+     "engine_bias": 4.95,
+     "phys_MAE": 9.98,
+     "engine_vs_phys_MAE": 1.2,
+     "zero_pred_MAE": 10.39,
+     "engine_forced_cancel": 0,
+     "legs": 2081,
+     "forced_reasons": {}
+    },
+    "35": {
+     "legs_depth_ge1": 1726,
+     "forecast_s": 0.034,
+     "engine_MAE": 12.38,
+     "engine_MAE_vs_clipped_obs": 5.86,
+     "engine_bias": 7.75,
+     "phys_MAE": 9.98,
+     "engine_vs_phys_MAE": 1.78,
+     "zero_pred_MAE": 10.39,
+     "engine_forced_cancel": 0,
+     "legs": 2081,
+     "forced_reasons": {}
+    }
+   },
+   "scaling": [
+    {
+     "tails": 10,
+     "flights": 51,
+     "forecast_s": 0.001,
+     "recommend_s": 0.013,
+     "latency_ms": 12.3,
+     "plans": 1,
+     "plans_evaluated": 1,
+     "depth": 0,
+     "at_risk": 2,
+     "effective": {
+      "samples": 10,
+      "depth": 0,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [],
+      "surrogate": false
+     },
+     "notes": [
+      "2 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)"
+     ]
+    },
+    {
+     "tails": 30,
+     "flights": 171,
+     "forecast_s": 0.002,
+     "recommend_s": 0.311,
+     "latency_ms": 309.6,
+     "plans": 3,
+     "plans_evaluated": 16,
+     "depth": 2,
+     "at_risk": 3,
+     "effective": {
+      "samples": 10,
+      "depth": 2,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [],
+      "surrogate": false
+     },
+     "notes": [
+      "2 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)"
+     ]
+    },
+    {
+     "tails": 100,
+     "flights": 569,
+     "forecast_s": 0.009,
+     "recommend_s": 1.963,
+     "latency_ms": 1953.7,
+     "plans": 3,
+     "plans_evaluated": 89,
+     "depth": 3,
+     "at_risk": 18,
+     "effective": {
+      "samples": 10,
+      "depth": 3,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [],
+      "surrogate": false
+     },
+     "notes": [
+      "10 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)"
+     ]
+    },
+    {
+     "tails": 300,
+     "flights": 1778,
+     "forecast_s": 0.027,
+     "recommend_s": 4.458,
+     "latency_ms": 4437.2,
+     "plans": 3,
+     "plans_evaluated": 60,
+     "depth": 2,
+     "at_risk": 131,
+     "effective": {
+      "samples": 5,
+      "depth": 2,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [
+       "S 5"
+      ],
+      "surrogate": false
+     },
+     "notes": [
+      "81 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)",
+      "latency budget: scenarios reduced to S=5"
+     ]
+    },
+    {
+     "tails": 355,
+     "flights": 2081,
+     "forecast_s": 0.037,
+     "recommend_s": 4.379,
+     "latency_ms": 4355.4,
+     "plans": 3,
+     "plans_evaluated": 60,
+     "depth": 2,
+     "at_risk": 141,
+     "effective": {
+      "samples": 1,
+      "depth": 2,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [
+       "depth 2",
+       "S 1"
+      ],
+      "surrogate": false
+     },
+     "notes": [
+      "86 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)",
+      "latency budget: stopped deepening at depth 2",
+      "latency budget: scenarios reduced to S=1",
+      "uncertainty not evaluated: only 1 sampled future(s) fitted in the latency budget (set search.deterministic or a larger latency_budget_ms for the full readout)"
+     ]
+    }
+   ]
+  },
+  "2025-12-05": {
+   "tails": 251,
+   "legs": 738,
+   "date": "2025-12-05",
+   "build_full_s": 0.092,
+   "fidelity": {
+    "legs_depth_ge1": 401,
+    "forecast_s": 0.013,
+    "engine_MAE": 68.41,
+    "engine_MAE_vs_clipped_obs": 65.38,
+    "engine_bias": -51.1,
+    "phys_MAE": 71.73,
+    "engine_vs_phys_MAE": 15.03,
+    "zero_pred_MAE": 128.87,
+    "engine_forced_cancel": 144,
+    "legs": 738,
+    "forced_reasons": {
+     "could not depart # within # min (capacity/closure)": 65,
+     "aircraft #TU is at #, not # (upstream cancellation)": 3,
+     "aircraft #FM is at #, not # (upstream cancellation)": 3,
+     "aircraft #KQ is at #, not # (upstream cancellation)": 3
+    }
+   },
+   "fidelity_min_turn_sensitivity_POST_HOC": {
+    "25": {
+     "legs_depth_ge1": 401,
+     "forecast_s": 0.012,
+     "engine_MAE": 86.46,
+     "engine_MAE_vs_clipped_obs": 83.43,
+     "engine_bias": -79.59,
+     "phys_MAE": 71.73,
+     "engine_vs_phys_MAE": 21.76,
+     "zero_pred_MAE": 128.87,
+     "engine_forced_cancel": 144,
+     "legs": 738,
+     "forced_reasons": {
+      "could not depart # within # min (capacity/closure)": 65,
+      "aircraft #TU is at #, not # (upstream cancellation)": 3,
+      "aircraft #FM is at #, not # (upstream cancellation)": 3,
+      "aircraft #KQ is at #, not # (upstream cancellation)": 3
+     }
+    },
+    "30": {
+     "legs_depth_ge1": 401,
+     "forecast_s": 0.015,
+     "engine_MAE": 78.96,
+     "engine_MAE_vs_clipped_obs": 75.93,
+     "engine_bias": -71.14,
+     "phys_MAE": 71.73,
+     "engine_vs_phys_MAE": 13.35,
+     "zero_pred_MAE": 128.87,
+     "engine_forced_cancel": 144,
+     "legs": 738,
+     "forced_reasons": {
+      "could not depart # within # min (capacity/closure)": 65,
+      "aircraft #TU is at #, not # (upstream cancellation)": 3,
+      "aircraft #FM is at #, not # (upstream cancellation)": 3,
+      "aircraft #KQ is at #, not # (upstream cancellation)": 3
+     }
+    },
+    "35": {
+     "legs_depth_ge1": 401,
+     "forecast_s": 0.014,
+     "engine_MAE": 72.27,
+     "engine_MAE_vs_clipped_obs": 69.24,
+     "engine_bias": -61.46,
+     "phys_MAE": 71.73,
+     "engine_vs_phys_MAE": 4.76,
+     "zero_pred_MAE": 128.87,
+     "engine_forced_cancel": 144,
+     "legs": 738,
+     "forced_reasons": {
+      "could not depart # within # min (capacity/closure)": 65,
+      "aircraft #TU is at #, not # (upstream cancellation)": 3,
+      "aircraft #FM is at #, not # (upstream cancellation)": 3,
+      "aircraft #KQ is at #, not # (upstream cancellation)": 3
+     }
+    }
+   },
+   "scaling": [
+    {
+     "tails": 10,
+     "flights": 20,
+     "forecast_s": 0.0,
+     "recommend_s": 0.148,
+     "latency_ms": 145.1,
+     "plans": 3,
+     "plans_evaluated": 98,
+     "depth": 3,
+     "at_risk": 11,
+     "effective": {
+      "samples": 10,
+      "depth": 3,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [],
+      "surrogate": false
+     },
+     "notes": [
+      "3 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)"
+     ]
+    },
+    {
+     "tails": 30,
+     "flights": 62,
+     "forecast_s": 0.001,
+     "recommend_s": 0.034,
+     "latency_ms": 32.9,
+     "plans": 1,
+     "plans_evaluated": 1,
+     "depth": 0,
+     "at_risk": 46,
+     "effective": {
+      "samples": 10,
+      "depth": 0,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [],
+      "surrogate": false
+     },
+     "notes": [
+      "18 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)"
+     ]
+    },
+    {
+     "tails": 100,
+     "flights": 218,
+     "forecast_s": 0.004,
+     "recommend_s": 0.137,
+     "latency_ms": 136.2,
+     "plans": 1,
+     "plans_evaluated": 1,
+     "depth": 0,
+     "at_risk": 163,
+     "effective": {
+      "samples": 10,
+      "depth": 0,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [],
+      "surrogate": false
+     },
+     "notes": [
+      "67 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)"
+     ]
+    },
+    {
+     "tails": 251,
+     "flights": 738,
+     "forecast_s": 0.013,
+     "recommend_s": 0.542,
+     "latency_ms": 538.5,
+     "plans": 1,
+     "plans_evaluated": 1,
+     "depth": 0,
+     "at_risk": 545,
+     "effective": {
+      "samples": 10,
+      "depth": 0,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [],
+      "surrogate": false
+     },
+     "notes": [
+      "238 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)"
+     ]
+    },
+    {
+     "tails": 251,
+     "flights": 738,
+     "forecast_s": 0.013,
+     "recommend_s": 0.493,
+     "latency_ms": 489.3,
+     "plans": 1,
+     "plans_evaluated": 1,
+     "depth": 0,
+     "at_risk": 545,
+     "effective": {
+      "samples": 10,
+      "depth": 0,
+      "candidates_per_node": 12,
+      "deterministic": false,
+      "budget_cuts": [],
+      "surrogate": false
+     },
+     "notes": [
+      "238 at-risk flight(s) depart more than 8 h from now and are left for a later decision (search.horizon_hours)"
+     ]
+    }
+   ]
+  }
+ }
+}

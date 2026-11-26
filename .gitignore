@@ -56,3 +56,6 @@ data.zip
 /integration_coordination/
 apps/occ/test-results/
 apps/occ/playwright-report/
+
+# research evidence: aggregate result tables are publishable (sanitized; see research/README.md)
+!research/results/**/*.csv

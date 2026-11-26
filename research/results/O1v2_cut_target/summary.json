@@ -1,0 +1,635 @@
+{
+ "instances": 1730,
+ "cycles": 185112,
+ "K_total": 5818,
+ "partial_cycle_share": 0.0094,
+ "pairing_same_tail_share_operated": 0.8105,
+ "pairing_checked": 551725,
+ "lf_fill_value_median_operated": 0.9138,
+ "greedy_equals_cpsat_share": 1.0,
+ "cpsat_status": {
+  "OPTIMAL": 1730
+ },
+ "cpsat_wall_s_max": 0.5775,
+ "random_p_at_k": 0.0732,
+ "all": {
+  "default": {
+   "p_at_k": 0.1481,
+   "realised_share_of_modelled_saving": -0.0683,
+   "actual_vs_random": 1.0234,
+   "opt_vs_actual": 0.6429
+  },
+  "no_load_term": {
+   "p_at_k": 0.0888,
+   "realised_share_of_modelled_saving": -0.2062,
+   "actual_vs_random": 1.0964,
+   "opt_vs_actual": 0.4855
+  },
+  "no_freq_reduction": {
+   "p_at_k": 0.1932,
+   "realised_share_of_modelled_saving": 0.1288,
+   "actual_vs_random": 0.9826,
+   "opt_vs_actual": 0.8804
+  },
+  "load_x5": {
+   "p_at_k": 0.186,
+   "realised_share_of_modelled_saving": 0.1814,
+   "actual_vs_random": 0.9549,
+   "opt_vs_actual": 0.787
+  },
+  "random_p_at_k": 0.0732,
+  "instances": 1730
+ },
+ "per_event": {
+  "EV-002": {
+   "default": {
+    "p_at_k": 0.5939,
+    "realised_share_of_modelled_saving": 0.1263,
+    "actual_vs_random": 0.9725,
+    "opt_vs_actual": 0.804
+   },
+   "no_load_term": {
+    "p_at_k": 0.3126,
+    "realised_share_of_modelled_saving": -0.0633,
+    "actual_vs_random": 1.0157,
+    "opt_vs_actual": 0.7402
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.5807,
+    "realised_share_of_modelled_saving": 0.2316,
+    "actual_vs_random": 0.9724,
+    "opt_vs_actual": 0.906
+   },
+   "load_x5": {
+    "p_at_k": 0.5916,
+    "realised_share_of_modelled_saving": 0.3942,
+    "actual_vs_random": 0.9251,
+    "opt_vs_actual": 0.8755
+   },
+   "random_p_at_k": 0.1878,
+   "instances": 16
+  },
+  "EV-003": {
+   "default": {
+    "p_at_k": 0.1807,
+    "realised_share_of_modelled_saving": 0.3284,
+    "actual_vs_random": 0.9013,
+    "opt_vs_actual": 0.7759
+   },
+   "no_load_term": {
+    "p_at_k": 0.1444,
+    "realised_share_of_modelled_saving": 0.3708,
+    "actual_vs_random": 0.8665,
+    "opt_vs_actual": 0.7385
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.1791,
+    "realised_share_of_modelled_saving": 0.4905,
+    "actual_vs_random": 0.9365,
+    "opt_vs_actual": 0.9296
+   },
+   "load_x5": {
+    "p_at_k": 0.1649,
+    "realised_share_of_modelled_saving": 0.2489,
+    "actual_vs_random": 0.9379,
+    "opt_vs_actual": 0.8002
+   },
+   "random_p_at_k": 0.1478,
+   "instances": 7
+  },
+  "EV-006": {
+   "default": {
+    "p_at_k": 0.1167,
+    "realised_share_of_modelled_saving": 0.4197,
+    "actual_vs_random": 0.83,
+    "opt_vs_actual": 0.7168
+   },
+   "no_load_term": {
+    "p_at_k": 0.1,
+    "realised_share_of_modelled_saving": 0.4357,
+    "actual_vs_random": 0.7304,
+    "opt_vs_actual": 0.522
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.1667,
+    "realised_share_of_modelled_saving": 0.6265,
+    "actual_vs_random": 0.9068,
+    "opt_vs_actual": 0.9387
+   },
+   "load_x5": {
+    "p_at_k": 0.1333,
+    "realised_share_of_modelled_saving": 0.3587,
+    "actual_vs_random": 0.9182,
+    "opt_vs_actual": 0.8408
+   },
+   "random_p_at_k": 0.0589,
+   "instances": 5
+  },
+  "EV-007": {
+   "default": {
+    "p_at_k": 0.2973,
+    "realised_share_of_modelled_saving": 0.3828,
+    "actual_vs_random": 0.8517,
+    "opt_vs_actual": 0.7192
+   },
+   "no_load_term": {
+    "p_at_k": 0.2293,
+    "realised_share_of_modelled_saving": 0.3738,
+    "actual_vs_random": 0.7875,
+    "opt_vs_actual": 0.5479
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.2295,
+    "realised_share_of_modelled_saving": 0.5249,
+    "actual_vs_random": 0.9296,
+    "opt_vs_actual": 0.9315
+   },
+   "load_x5": {
+    "p_at_k": 0.258,
+    "realised_share_of_modelled_saving": 0.35,
+    "actual_vs_random": 0.9108,
+    "opt_vs_actual": 0.8181
+   },
+   "random_p_at_k": 0.1165,
+   "instances": 18
+  },
+  "EV-008": {
+   "default": {
+    "p_at_k": 0.3202,
+    "realised_share_of_modelled_saving": 0.481,
+    "actual_vs_random": 0.8451,
+    "opt_vs_actual": 0.8021
+   },
+   "no_load_term": {
+    "p_at_k": 0.1857,
+    "realised_share_of_modelled_saving": 0.3281,
+    "actual_vs_random": 0.8747,
+    "opt_vs_actual": 0.7067
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.2976,
+    "realised_share_of_modelled_saving": 0.6614,
+    "actual_vs_random": 0.9204,
+    "opt_vs_actual": 0.9557
+   },
+   "load_x5": {
+    "p_at_k": 0.3143,
+    "realised_share_of_modelled_saving": 0.6513,
+    "actual_vs_random": 0.8163,
+    "opt_vs_actual": 0.8795
+   },
+   "random_p_at_k": 0.0759,
+   "instances": 14
+  },
+  "EV-009": {
+   "default": {
+    "p_at_k": 0.3567,
+    "realised_share_of_modelled_saving": 0.4375,
+    "actual_vs_random": 0.8947,
+    "opt_vs_actual": 0.8486
+   },
+   "no_load_term": {
+    "p_at_k": 0.1225,
+    "realised_share_of_modelled_saving": 0.3662,
+    "actual_vs_random": 0.8737,
+    "opt_vs_actual": 0.7498
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.2422,
+    "realised_share_of_modelled_saving": 0.4507,
+    "actual_vs_random": 0.9541,
+    "opt_vs_actual": 0.9414
+   },
+   "load_x5": {
+    "p_at_k": 0.3348,
+    "realised_share_of_modelled_saving": 0.5225,
+    "actual_vs_random": 0.9142,
+    "opt_vs_actual": 0.9143
+   },
+   "random_p_at_k": 0.1072,
+   "instances": 11
+  },
+  "EV-010": {
+   "default": {
+    "p_at_k": 0.1805,
+    "realised_share_of_modelled_saving": 0.119,
+    "actual_vs_random": 0.9552,
+    "opt_vs_actual": 0.6532
+   },
+   "no_load_term": {
+    "p_at_k": 0.1034,
+    "realised_share_of_modelled_saving": 0.0691,
+    "actual_vs_random": 0.9616,
+    "opt_vs_actual": 0.4615
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.2881,
+    "realised_share_of_modelled_saving": 0.6079,
+    "actual_vs_random": 0.9199,
+    "opt_vs_actual": 0.9439
+   },
+   "load_x5": {
+    "p_at_k": 0.2572,
+    "realised_share_of_modelled_saving": 0.211,
+    "actual_vs_random": 0.9498,
+    "opt_vs_actual": 0.8024
+   },
+   "random_p_at_k": 0.0955,
+   "instances": 20
+  },
+  "EV-011": {
+   "default": {
+    "p_at_k": 0.2769,
+    "realised_share_of_modelled_saving": 0.4816,
+    "actual_vs_random": 0.8186,
+    "opt_vs_actual": 0.7614
+   },
+   "no_load_term": {
+    "p_at_k": 0.0667,
+    "realised_share_of_modelled_saving": 0.4769,
+    "actual_vs_random": 0.7229,
+    "opt_vs_actual": 0.5795
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.2974,
+    "realised_share_of_modelled_saving": 0.5883,
+    "actual_vs_random": 0.9215,
+    "opt_vs_actual": 0.9404
+   },
+   "load_x5": {
+    "p_at_k": 0.2769,
+    "realised_share_of_modelled_saving": 0.4722,
+    "actual_vs_random": 0.8969,
+    "opt_vs_actual": 0.8715
+   },
+   "random_p_at_k": 0.0368,
+   "instances": 5
+  },
+  "EV-012": {
+   "default": {
+    "p_at_k": 0.0083,
+    "realised_share_of_modelled_saving": 0.2485,
+    "actual_vs_random": 0.8991,
+    "opt_vs_actual": 0.6605
+   },
+   "no_load_term": {
+    "p_at_k": 0.175,
+    "realised_share_of_modelled_saving": 0.2184,
+    "actual_vs_random": 0.8759,
+    "opt_vs_actual": 0.4931
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.0972,
+    "realised_share_of_modelled_saving": 0.538,
+    "actual_vs_random": 0.922,
+    "opt_vs_actual": 0.9273
+   },
+   "load_x5": {
+    "p_at_k": 0.0889,
+    "realised_share_of_modelled_saving": 0.2785,
+    "actual_vs_random": 0.9181,
+    "opt_vs_actual": 0.7688
+   },
+   "random_p_at_k": 0.0377,
+   "instances": 6
+  },
+  "EV-014": {
+   "default": {
+    "p_at_k": 0.1472,
+    "realised_share_of_modelled_saving": -0.371,
+    "actual_vs_random": 1.1333,
+    "opt_vs_actual": 0.5655
+   },
+   "no_load_term": {
+    "p_at_k": 0.0814,
+    "realised_share_of_modelled_saving": -0.6264,
+    "actual_vs_random": 1.3282,
+    "opt_vs_actual": 0.3584
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.4287,
+    "realised_share_of_modelled_saving": 0.7928,
+    "actual_vs_random": 0.8904,
+    "opt_vs_actual": 0.9678
+   },
+   "load_x5": {
+    "p_at_k": 0.2773,
+    "realised_share_of_modelled_saving": 0.2044,
+    "actual_vs_random": 0.9516,
+    "opt_vs_actual": 0.802
+   },
+   "random_p_at_k": 0.1298,
+   "instances": 43
+  },
+  "EV-015": {
+   "default": {
+    "p_at_k": 0.0,
+    "realised_share_of_modelled_saving": -1.9333,
+    "actual_vs_random": 1.786,
+    "opt_vs_actual": 0.3323
+   },
+   "no_load_term": {
+    "p_at_k": 0.0,
+    "realised_share_of_modelled_saving": -2.4448,
+    "actual_vs_random": 2.1882,
+    "opt_vs_actual": 0.2349
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.125,
+    "realised_share_of_modelled_saving": -2.515,
+    "actual_vs_random": 1.4733,
+    "opt_vs_actual": 0.551
+   },
+   "load_x5": {
+    "p_at_k": 0.125,
+    "realised_share_of_modelled_saving": -1.0283,
+    "actual_vs_random": 1.3527,
+    "opt_vs_actual": 0.4857
+   },
+   "random_p_at_k": 0.1065,
+   "instances": 8
+  },
+  "EV-016": {
+   "default": {
+    "p_at_k": 0.0783,
+    "realised_share_of_modelled_saving": 0.0371,
+    "actual_vs_random": 0.9918,
+    "opt_vs_actual": 0.7855
+   },
+   "no_load_term": {
+    "p_at_k": 0.0522,
+    "realised_share_of_modelled_saving": 0.0845,
+    "actual_vs_random": 0.9771,
+    "opt_vs_actual": 0.7456
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.0696,
+    "realised_share_of_modelled_saving": -0.0132,
+    "actual_vs_random": 1.0013,
+    "opt_vs_actual": 0.8965
+   },
+   "load_x5": {
+    "p_at_k": 0.0609,
+    "realised_share_of_modelled_saving": -0.0398,
+    "actual_vs_random": 1.0085,
+    "opt_vs_actual": 0.7805
+   },
+   "random_p_at_k": 0.1251,
+   "instances": 5
+  },
+  "EV-017": {
+   "default": {
+    "p_at_k": 0.0476,
+    "realised_share_of_modelled_saving": -0.366,
+    "actual_vs_random": 1.1528,
+    "opt_vs_actual": 0.5054
+   },
+   "no_load_term": {
+    "p_at_k": 0.0,
+    "realised_share_of_modelled_saving": -0.54,
+    "actual_vs_random": 1.3159,
+    "opt_vs_actual": 0.3153
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.0984,
+    "realised_share_of_modelled_saving": 0.5373,
+    "actual_vs_random": 0.9204,
+    "opt_vs_actual": 0.9255
+   },
+   "load_x5": {
+    "p_at_k": 0.054,
+    "realised_share_of_modelled_saving": -0.0277,
+    "actual_vs_random": 1.0085,
+    "opt_vs_actual": 0.6888
+   },
+   "random_p_at_k": 0.056,
+   "instances": 9
+  },
+  "EV-018": {
+   "default": {
+    "p_at_k": 0.1705,
+    "realised_share_of_modelled_saving": 0.5778,
+    "actual_vs_random": 0.7475,
+    "opt_vs_actual": 0.7531
+   },
+   "no_load_term": {
+    "p_at_k": 0.1364,
+    "realised_share_of_modelled_saving": 0.6218,
+    "actual_vs_random": 0.6522,
+    "opt_vs_actual": 0.6756
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.1742,
+    "realised_share_of_modelled_saving": 0.5943,
+    "actual_vs_random": 0.8991,
+    "opt_vs_actual": 0.9234
+   },
+   "load_x5": {
+    "p_at_k": 0.1705,
+    "realised_share_of_modelled_saving": 0.4882,
+    "actual_vs_random": 0.8338,
+    "opt_vs_actual": 0.7911
+   },
+   "random_p_at_k": 0.0519,
+   "instances": 22
+  },
+  "EV-020": {
+   "default": {
+    "p_at_k": 0.1877,
+    "realised_share_of_modelled_saving": 0.148,
+    "actual_vs_random": 0.9404,
+    "opt_vs_actual": 0.6348
+   },
+   "no_load_term": {
+    "p_at_k": 0.1028,
+    "realised_share_of_modelled_saving": 0.0355,
+    "actual_vs_random": 0.9788,
+    "opt_vs_actual": 0.4111
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.2382,
+    "realised_share_of_modelled_saving": 0.5694,
+    "actual_vs_random": 0.9246,
+    "opt_vs_actual": 0.9383
+   },
+   "load_x5": {
+    "p_at_k": 0.2641,
+    "realised_share_of_modelled_saving": 0.3739,
+    "actual_vs_random": 0.9069,
+    "opt_vs_actual": 0.8282
+   },
+   "random_p_at_k": 0.0588,
+   "instances": 28
+  },
+  "EV-021": {
+   "default": {
+    "p_at_k": 0.3302,
+    "realised_share_of_modelled_saving": 0.2637,
+    "actual_vs_random": 0.9395,
+    "opt_vs_actual": 0.8201
+   },
+   "no_load_term": {
+    "p_at_k": 0.3357,
+    "realised_share_of_modelled_saving": 0.2655,
+    "actual_vs_random": 0.9088,
+    "opt_vs_actual": 0.7224
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.3396,
+    "realised_share_of_modelled_saving": 0.6609,
+    "actual_vs_random": 0.9393,
+    "opt_vs_actual": 0.9668
+   },
+   "load_x5": {
+    "p_at_k": 0.3348,
+    "realised_share_of_modelled_saving": 0.23,
+    "actual_vs_random": 0.9696,
+    "opt_vs_actual": 0.895
+   },
+   "random_p_at_k": 0.2666,
+   "instances": 89
+  },
+  "EV-022": {
+   "default": {
+    "p_at_k": 0.168,
+    "realised_share_of_modelled_saving": 0.1503,
+    "actual_vs_random": 0.9409,
+    "opt_vs_actual": 0.6451
+   },
+   "no_load_term": {
+    "p_at_k": 0.0886,
+    "realised_share_of_modelled_saving": 0.071,
+    "actual_vs_random": 0.96,
+    "opt_vs_actual": 0.4544
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.2025,
+    "realised_share_of_modelled_saving": 0.5833,
+    "actual_vs_random": 0.9174,
+    "opt_vs_actual": 0.9357
+   },
+   "load_x5": {
+    "p_at_k": 0.2085,
+    "realised_share_of_modelled_saving": 0.2768,
+    "actual_vs_random": 0.9241,
+    "opt_vs_actual": 0.7854
+   },
+   "random_p_at_k": 0.0708,
+   "instances": 125
+  },
+  "EV-023": {
+   "default": {
+    "p_at_k": 0.1344,
+    "realised_share_of_modelled_saving": 0.2253,
+    "actual_vs_random": 0.9081,
+    "opt_vs_actual": 0.6521
+   },
+   "no_load_term": {
+    "p_at_k": 0.1094,
+    "realised_share_of_modelled_saving": 0.1839,
+    "actual_vs_random": 0.9006,
+    "opt_vs_actual": 0.5105
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.1385,
+    "realised_share_of_modelled_saving": 0.5121,
+    "actual_vs_random": 0.923,
+    "opt_vs_actual": 0.9205
+   },
+   "load_x5": {
+    "p_at_k": 0.2281,
+    "realised_share_of_modelled_saving": 0.275,
+    "actual_vs_random": 0.915,
+    "opt_vs_actual": 0.755
+   },
+   "random_p_at_k": 0.0567,
+   "instances": 16
+  },
+  "EV-024": {
+   "default": {
+    "p_at_k": 0.0026,
+    "realised_share_of_modelled_saving": -2.1102,
+    "actual_vs_random": 1.8344,
+    "opt_vs_actual": 0.3296
+   },
+   "no_load_term": {
+    "p_at_k": 0.0008,
+    "realised_share_of_modelled_saving": -2.588,
+    "actual_vs_random": 2.3948,
+    "opt_vs_actual": 0.1925
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.0094,
+    "realised_share_of_modelled_saving": -3.21,
+    "actual_vs_random": 1.4936,
+    "opt_vs_actual": 0.5665
+   },
+   "load_x5": {
+    "p_at_k": 0.0245,
+    "realised_share_of_modelled_saving": -0.9594,
+    "actual_vs_random": 1.259,
+    "opt_vs_actual": 0.5799
+   },
+   "random_p_at_k": 0.1086,
+   "instances": 135
+  },
+  "none": {
+   "default": {
+    "p_at_k": 0.1346,
+    "realised_share_of_modelled_saving": 0.1832,
+    "actual_vs_random": 0.9267,
+    "opt_vs_actual": 0.6474
+   },
+   "no_load_term": {
+    "p_at_k": 0.0702,
+    "realised_share_of_modelled_saving": 0.0681,
+    "actual_vs_random": 0.965,
+    "opt_vs_actual": 0.503
+   },
+   "no_freq_reduction": {
+    "p_at_k": 0.1857,
+    "realised_share_of_modelled_saving": 0.4337,
+    "actual_vs_random": 0.9302,
+    "opt_vs_actual": 0.902
+   },
+   "load_x5": {
+    "p_at_k": 0.175,
+    "realised_share_of_modelled_saving": 0.3279,
+    "actual_vs_random": 0.8925,
+    "opt_vs_actual": 0.753
+   },
+   "random_p_at_k": 0.0491,
+   "instances": 1133
+  }
+ },
+ "excl_largest_event": {
+  "excluded": "EV-024",
+  "default": {
+   "p_at_k": 0.1604,
+   "realised_share_of_modelled_saving": 0.1766,
+   "actual_vs_random": 0.9406,
+   "opt_vs_actual": 0.7053
+  },
+  "no_load_term": {
+   "p_at_k": 0.0962,
+   "realised_share_of_modelled_saving": 0.0937,
+   "actual_vs_random": 0.9569,
+   "opt_vs_actual": 0.5643
+  },
+  "no_freq_reduction": {
+   "p_at_k": 0.2088,
+   "realised_share_of_modelled_saving": 0.5086,
+   "actual_vs_random": 0.9323,
+   "opt_vs_actual": 0.9298
+  },
+  "load_x5": {
+   "p_at_k": 0.1997,
+   "realised_share_of_modelled_saving": 0.3028,
+   "actual_vs_random": 0.9254,
+   "opt_vs_actual": 0.8144
+  },
+  "random_p_at_k": 0.0702,
+  "instances": 1595
+ },
+ "runtime_s": 754.3
+}

@@ -1,0 +1,192 @@
+{
+ "overall_missing": {
+  "seats": 0.0006,
+  "pax_booked": 0.0548,
+  "pax_checked": 0.0548,
+  "load_factor": 0.0582
+ },
+ "by_movement_class": {
+  "cancelled": {
+   "seats": 0.0006,
+   "pax_booked": 0.0298,
+   "pax_checked": 0.0298,
+   "load_factor": 0.0808,
+   "n": 19818.0
+  },
+  "diverted": {
+   "seats": 0.0,
+   "pax_booked": 0.0597,
+   "pax_checked": 0.0597,
+   "load_factor": 0.0614,
+   "n": 1776.0
+  },
+  "operated": {
+   "seats": 0.0006,
+   "pax_booked": 0.0551,
+   "pax_checked": 0.0551,
+   "load_factor": 0.0579,
+   "n": 1562381.0
+  }
+ },
+ "by_svc": {
+  "": {
+   "seats": 0.0,
+   "pax_booked": 0.0,
+   "pax_checked": 0.0,
+   "load_factor": 0.0,
+   "n": 2.0
+  },
+  "B": {
+   "seats": 0.0061,
+   "pax_booked": 0.0439,
+   "pax_checked": 0.0439,
+   "load_factor": 0.05,
+   "n": 660.0
+  },
+  "C": {
+   "seats": 0.0,
+   "pax_booked": 0.0,
+   "pax_checked": 0.0,
+   "load_factor": 0.0,
+   "n": 31.0
+  },
+  "G": {
+   "seats": 0.0055,
+   "pax_booked": 0.0554,
+   "pax_checked": 0.0554,
+   "load_factor": 0.0609,
+   "n": 361.0
+  },
+  "H": {
+   "seats": 0.2106,
+   "pax_booked": 0.0577,
+   "pax_checked": 0.0577,
+   "load_factor": 0.9998,
+   "n": 4610.0
+  },
+  "J": {
+   "seats": 0.0,
+   "pax_booked": 0.0546,
+   "pax_checked": 0.0546,
+   "load_factor": 0.0551,
+   "n": 1565159.0
+  },
+  "K": {
+   "seats": 0.0,
+   "pax_booked": 0.0571,
+   "pax_checked": 0.0571,
+   "load_factor": 0.0571,
+   "n": 490.0
+  },
+  "N": {
+   "seats": 0.0,
+   "pax_booked": 0.0,
+   "pax_checked": 0.0,
+   "load_factor": 0.0,
+   "n": 2.0
+  },
+  "P": {
+   "seats": 0.0041,
+   "pax_booked": 0.0761,
+   "pax_checked": 0.0761,
+   "load_factor": 0.0866,
+   "n": 1721.0
+  },
+  "R": {
+   "seats": 0.0,
+   "pax_booked": 0.0575,
+   "pax_checked": 0.0575,
+   "load_factor": 0.062,
+   "n": 1548.0
+  },
+  "T": {
+   "seats": 0.0,
+   "pax_booked": 0.0046,
+   "pax_checked": 0.0046,
+   "load_factor": 0.0046,
+   "n": 218.0
+  },
+  "W": {
+   "seats": 0.0,
+   "pax_booked": 0.08,
+   "pax_checked": 0.08,
+   "load_factor": 0.0835,
+   "n": 3475.0
+  },
+  "X": {
+   "seats": 0.0,
+   "pax_booked": 0.0061,
+   "pax_checked": 0.0061,
+   "load_factor": 0.0595,
+   "n": 655.0
+  },
+  "Y": {
+   "seats": 0.0005,
+   "pax_booked": 0.1144,
+   "pax_checked": 0.1144,
+   "load_factor": 0.1252,
+   "n": 2020.0
+  },
+  "Z": {
+   "seats": 0.0,
+   "pax_booked": 0.1188,
+   "pax_checked": 0.1188,
+   "load_factor": 0.136,
+   "n": 3023.0
+  }
+ },
+ "by_owner": {
+  "6E": {
+   "seats": 0.0006,
+   "pax_booked": 0.0547,
+   "pax_checked": 0.0547,
+   "load_factor": 0.0582,
+   "n": 1526765.0
+  },
+  "wet/other": {
+   "seats": 0.0001,
+   "pax_booked": 0.0569,
+   "pax_checked": 0.0569,
+   "load_factor": 0.0574,
+   "n": 57210.0
+  }
+ },
+ "plausibility": {
+  "booked_gt_seats": 0.03538,
+  "seats_zero_share": 0.01466,
+  "seats_zero_by_class": {
+   "cancelled": 19561,
+   "operated": 3660,
+   "diverted": 3
+  },
+  "booked_zero": 0.01185,
+  "checked_gt_booked": 0.14221,
+  "checked_present_on_cancelled": 0.9702,
+  "seats_distribution": {
+   "186.0": 583256,
+   "232.0": 422276,
+   "78.0": 238580,
+   "180.0": 198887,
+   "220.0": 70590,
+   "222.0": 24484,
+   "0.0": 23224,
+   "189.0": 8579,
+   "176.0": 7703,
+   "531.0": 2430
+  },
+  "pax_status_values": {
+   "reported": 1478557,
+   "missing_period": 86824,
+   "zero": 18594
+  }
+ },
+ "survivorship": {
+  "booked_missing_rate_cancelled": 0.0133,
+  "booked_missing_rate_operated": 0.0174,
+  "mean_lf_booked_cancelled": 0.7324,
+  "mean_lf_booked_operated": 0.8569
+ },
+ "months_mostly_missing_booked": [
+  "2024-04"
+ ]
+}

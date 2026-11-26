@@ -1,0 +1,60 @@
+{
+ "cases": [
+  {
+   "case": "HC-01",
+   "scenario": "Zero target",
+   "status": "OK",
+   "objectives": [
+    0.0
+   ],
+   "ties": [
+    null
+   ]
+  },
+  {
+   "case": "HC-02",
+   "scenario": "Required and excluded cycles",
+   "status": "OK",
+   "objectives": [
+    368.3333333333333,
+    368.3333333333333,
+    402.7777777777777
+   ],
+   "ties": [
+    null,
+    1,
+    null
+   ]
+  },
+  {
+   "case": "HC-03",
+   "scenario": "Capacity infeasibility",
+   "status": "INFEASIBLE",
+   "objectives": [],
+   "ties": []
+  },
+  {
+   "case": "HC-04",
+   "scenario": "No allowed units",
+   "status": "ABSTAIN",
+   "objectives": [],
+   "ties": []
+  },
+  {
+   "case": "HC-05",
+   "scenario": "Equal cost and same-station exclusion",
+   "status": "OK",
+   "objectives": [
+    60.0,
+    60.0,
+    60.0
+   ],
+   "ties": [
+    null,
+    1,
+    1
+   ]
+  }
+ ],
+ "verifier_malformed_cycle_passed": false
+}

@@ -18,7 +18,7 @@ Core calculations share a compute slot with research and require machine-wide me
 
 - Use the repository `.venv` for startup, tests and benchmarks. Its dependencies are declared in `requirements-dev.txt`, including the trained model's LightGBM version.
 - Node.js 24 was verified with the installed dependencies in `apps/occ/node_modules`.
-- The launcher defaults to `$env:USERPROFILE/AeroNexus-Confidential`. Set `AERONEXUS_CONFIDENTIAL_ROOT` to another local copy outside synced folders.
+- The launcher defaults to `~/AeroNexus-Confidential` (home-relative). Set `AERONEXUS_CONFIDENTIAL_ROOT` to another local copy outside synced folders.
 - Canonical inputs are `data/canonical/legs_v1_1.parquet` and `data/features/ts_confidence_v1.parquet`. The cost registry, crew and curfew files use `data/canonical`. The event catalogue uses `reports/eda/events_v2.csv`. Evidence uses `handoff/phase2`. Models and calibration use `models/serving`.
 - Startup and normal use work offline with dependencies already installed.
 

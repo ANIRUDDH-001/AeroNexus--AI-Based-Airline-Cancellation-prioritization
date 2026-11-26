@@ -1,0 +1,101 @@
+{
+ "phys_params_fit_FY24_25": {
+  "m": 40,
+  "a": 1.0,
+  "c": -5.0,
+  "train_one_step_mae": 9.34
+ },
+ "eval_days": 365,
+ "eval_legs_depth_ge1": 651257,
+ "chain_ok_share": null,
+ "rule_test": {
+  "legs": 651257,
+  "corr_model_vs_coded_R": 0.925,
+  "MAE_model_vs_coded_R": 3.709,
+  "share_coded_R_when_model_zero": 0.0496,
+  "share_model_pos_when_coded_R_zero": 0.1822,
+  "mean_coded_R_when_model_pos": 19.41,
+  "mean_model_when_model_pos": 25.16
+ },
+ "leg_ALL": {
+  "sim_M1": {
+   "MAE": 16.109,
+   "bias": -7.235,
+   "MAE_y_ge60": 88.22
+  },
+  "sim_M2": {
+   "MAE": 10.789,
+   "bias": 0.431,
+   "MAE_y_ge60": 33.873
+  },
+  "sim_M2_ab": {
+   "MAE": 10.07,
+   "bias": 1.722,
+   "MAE_y_ge60": 24.778
+  },
+  "sim_M2o": {
+   "MAE": 9.301,
+   "bias": 2.139,
+   "MAE_y_ge60": 23.174
+  },
+  "sim_M2o_m25": {
+   "MAE": 9.283,
+   "bias": 0.486,
+   "MAE_y_ge60": 35.471
+  },
+  "sim_M2o_m35": {
+   "MAE": 10.278,
+   "bias": 6.407,
+   "MAE_y_ge60": 21.63
+  },
+  "sim_M2o_m45": {
+   "MAE": 21.039,
+   "bias": 19.246,
+   "MAE_y_ge60": 33.351
+  }
+ },
+ "network_ALL": {
+  "sim_M1": {
+   "days": 365,
+   "daily_mean_delay_MAE": 6.524,
+   "daily_mean_delay_corr": 0.9306,
+   "daily_otp15_MAE_pp": 10.959
+  },
+  "sim_M2": {
+   "days": 365,
+   "daily_mean_delay_MAE": 2.292,
+   "daily_mean_delay_corr": 0.9849,
+   "daily_otp15_MAE_pp": 2.564
+  },
+  "sim_M2_ab": {
+   "days": 365,
+   "daily_mean_delay_MAE": 2.103,
+   "daily_mean_delay_corr": 0.9914,
+   "daily_otp15_MAE_pp": 1.796
+  },
+  "sim_M2o": {
+   "days": 365,
+   "daily_mean_delay_MAE": 2.567,
+   "daily_mean_delay_corr": 0.9911,
+   "daily_otp15_MAE_pp": 2.245
+  },
+  "sim_M2o_m25": {
+   "days": 365,
+   "daily_mean_delay_MAE": 3.214,
+   "daily_mean_delay_corr": 0.9788,
+   "daily_otp15_MAE_pp": 5.81
+  },
+  "sim_M2o_m35": {
+   "days": 365,
+   "daily_mean_delay_MAE": 5.496,
+   "daily_mean_delay_corr": 0.9901,
+   "daily_otp15_MAE_pp": 4.338
+  },
+  "sim_M2o_m45": {
+   "days": 365,
+   "daily_mean_delay_MAE": 16.078,
+   "daily_mean_delay_corr": 0.9931,
+   "daily_otp15_MAE_pp": 20.319
+  }
+ }
+}

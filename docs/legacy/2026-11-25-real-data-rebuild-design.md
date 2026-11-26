@@ -55,7 +55,7 @@ confidential workspace (`AeroNexus-Confidential/research/`), not in this synced 
 ## 5. Architecture after the rebuild
 
 ```
-OneDrive_1_25-11-2026/ (raw, read-only)
+<raw source extract>/ (raw, read-only, outside the repo)
    └─ packages/data  aeronexus_data   load → canonicalise → reconstruct plan → quality report
         └─ data/real/*.parquet (git-ignored)
              ├─ packages/ml   aeronexus_ml   EDA · event catalogue · model zoo · selection · SHAP

@@ -1,0 +1,1 @@
+{"id": "R-001", "recorded_at": "2026-11-25T19:44:17", "title": "Data requirement: planned tail assignment (rotation plan) for cancelled legs", "category": "blocked", "why": "REG null on all cancelled legs; reconstruction under mass cancellation only ~63-72% top-1 (R1)", "priority": "high"}
