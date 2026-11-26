@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
 
+# No deployment, no secrets, no data: CI runs code-only checks. Real-data tests skip (no confidential root in CI).
 jobs:
   python:
     runs-on: ubuntu-latest
@@ -16,10 +17,39 @@ jobs:
           cache: pip
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
+      - run: python -m compileall -q research/scripts   # historical research scripts: syntax only (need the confidential root to run)
       - name: tests (no confidential data in CI; real-data tests skip)
         run: python -m pytest -q
-      - name: legacy synthetic prototype smoke (see LEGACY.md; not product evidence)
+
+  operations-image:
+    # The deployment path: build the product image and prove it starts the operations API (not the legacy app),
+    # reports missing data honestly and shuts down cleanly.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t aeronexus-ops .
+      - name: start without data, check health / readiness / capabilities, stop
         run: |
+          docker run -d --name ops -p 127.0.0.1:8000:8000 aeronexus-ops
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8000/v1/health > health.json && break; sleep 1; done
+          cat health.json
+          python3 -c "import json; d=json.load(open('health.json'))['data']; assert d['service']=='AeroNexus Operations' and d['canonical']=='UNAVAILABLE' and not any(d['methods'].values()), d"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/v1/ready)" = "503"
+          curl -fsS http://127.0.0.1:8000/v1/capabilities
+          docker stop -t 30 ops
+          test "$(docker inspect -f '{{.State.ExitCode}}' ops)" = "0"
+
+  legacy-prototype:
+    # Fenced synthetic prototype (LEGACY.md): smoke only, never product evidence, never deployed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e packages/core -e packages/datagen
+      - run: |
           python -m aeronexus_datagen.cli --size small --seed 1 --validate --out /tmp/small.json
           python -m aeronexus_datagen.cli --size medium --seed 1 --validate --out /tmp/medium.json
 

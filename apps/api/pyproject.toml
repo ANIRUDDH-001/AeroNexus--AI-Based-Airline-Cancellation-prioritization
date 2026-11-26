@@ -4,14 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aeronexus-api"
-version = "0.1.0"
-description = "AeroNexus FastAPI service"
+version = "1.0.0"
+description = "AeroNexus operations API (aeronexus_api.operations:app) on the real-data core"
 requires-python = ">=3.11"
+# Product (operations API) dependencies only. The legacy synthetic prototype API (aeronexus_api.main, see LEGACY.md)
+# needs the `legacy` extra and is never installed into the deployment image.
 dependencies = [
-  "aeronexus-core",
-  "aeronexus-datagen",
+  "aeronexus-core[serving]",
+  "aeronexus-data",
   "fastapi>=0.110",
   "uvicorn[standard]>=0.29",
+  "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+legacy = [
+  "aeronexus-datagen",
   "sqlmodel>=0.0.16",
   "psycopg[binary]>=3.1",
   "numpy>=1.26",

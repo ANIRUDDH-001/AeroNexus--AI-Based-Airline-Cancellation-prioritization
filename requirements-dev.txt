@@ -1,7 +1,9 @@
--e packages/core[serving]
+# Everything for development and the full test suite: product runtime + the fenced legacy prototype (LEGACY.md)
+# + test/lint tools. Research pipelines add requirements-pipelines.txt on top.
+-r requirements.txt
 -e packages/datagen
 -e packages/ml[boost]
--e apps/api
+-e apps/api[legacy]
 pytest>=8
 ruff>=0.6
 httpx>=0.27

@@ -1,12 +1,9 @@
-.venv
-**/node_modules
+# Build context = code only. Data, models and every confidential derivative stay outside the repository.
+**
+!packages/core/
+!packages/data/
+!apps/api/
 **/__pycache__
 **/*.pyc
-**/.pytest_cache
-**/.ruff_cache
-apps/occ/.next
-apps/occ/node_modules
-data/instances/*.json
-*.db
-.env
-.git
+**/*.egg-info
+**/desktop.ini

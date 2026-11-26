@@ -1,0 +1,4 @@
+# Product runtime: operations API + real-data core (what the Docker image and scripts/run_operations.py need).
+-e packages/core[serving]
+-e packages/data
+-e apps/api
