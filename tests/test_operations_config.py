@@ -1,0 +1,27 @@
+"""Deployment configuration of the operations API boundary (no confidential data needed)."""
+import pytest
+
+from aeronexus_api.operations import configured_origins, loopback
+
+
+def test_default_has_no_extra_origins():
+    assert configured_origins("") == frozenset()
+
+
+def test_exact_origins_are_normalised():
+    assert configured_origins(" https://OCC.example.internal ,http://10.0.0.5:3000") == frozenset(
+        {"https://occ.example.internal", "http://10.0.0.5:3000"})
+
+
+@pytest.mark.parametrize("bad", ["*", "https://*.example.com", "ftp://x", "https://x/path", "https://u:p@x",
+                                 "example.com", "https://x?q=1"])
+def test_wildcards_paths_and_credentials_are_rejected(bad):
+    with pytest.raises(ValueError):
+        configured_origins(bad)
+
+
+def test_loopback_requires_known_port_and_bare_origin():
+    assert loopback("http://127.0.0.1:3000", {3000})
+    assert not loopback("http://127.0.0.1:3001", {3000})
+    assert not loopback("http://evil.example:3000", {3000})
+    assert not loopback("http://127.0.0.1:3000/x", {3000})

@@ -100,6 +100,7 @@ async def lifespan(app: FastAPI):
         local_port("AERONEXUS_LOCAL_API_PORT", "8000"),
         local_port("AERONEXUS_LOCAL_CONSOLE_PORT", "3000"),
     }
+    app.state.extra_origins = configured_origins()
     try:
         root = confidential_root()
         app.state.store = CanonicalStore(root)
@@ -145,6 +146,23 @@ def local_port(name: str, default: str) -> int:
     return int(value)
 
 
+def configured_origins(value: str | None = None) -> frozenset[str]:
+    """Extra exact browser origins (AERONEXUS_ALLOWED_ORIGINS, comma-separated scheme://host[:port]).
+
+    For a console served on another host name (e.g. behind an internal reverse proxy). The API itself stays bound
+    to loopback and the Host check stays loopback-only; this only widens the accepted Origin header. Empty by default.
+    """
+    raw = os.environ.get("AERONEXUS_ALLOWED_ORIGINS", "") if value is None else value
+    out = set()
+    for item in filter(None, (x.strip() for x in raw.split(","))):
+        parsed = urlsplit(item)
+        if (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password
+                or parsed.path not in ("", "/") or parsed.query or parsed.fragment or "*" in item):
+            raise ValueError(f"AERONEXUS_ALLOWED_ORIGINS entry is not an exact origin: {item!r}")
+        out.add(f"{parsed.scheme}://{parsed.netloc.lower()}")
+    return frozenset(out)
+
+
 def loopback(url: str, ports: set[int]) -> bool:
     try:
         parsed = urlsplit(url)
@@ -184,7 +202,8 @@ class LocalRequestBoundary:
         ports = request.app.state.local_ports
         if (
             len(hosts) != 1 or not loopback(f"http://{hosts[0]}", ports)
-            or len(origins) > 1 or (origins and not loopback(origins[0], ports))
+            or len(origins) > 1
+            or (origins and not loopback(origins[0], ports) and origins[0].lower() not in request.app.state.extra_origins)
             or request.headers.get("sec-fetch-site") == "cross-site"
         ):
             response = problem(request, "LOCAL_ONLY", "Use the console from this computer.", 403)

@@ -1,4 +1,10 @@
-"""Run the API and OCC together using local dependencies and loopback sockets."""
+"""Run the API and OCC together using local dependencies.
+
+The API always binds to loopback. The console binds to loopback by default; another console host requires
+--expose-console plus AERONEXUS_ALLOWED_ORIGINS (exact browser origins), and access control must then come from
+the network in front of it (VPN / internal reverse proxy). Defaults come from AERONEXUS_API_PORT,
+AERONEXUS_CONSOLE_PORT, AERONEXUS_CONSOLE_HOST and AERONEXUS_CONSOLE_MODE (dev | prod).
+"""
 
 from __future__ import annotations
 
@@ -31,9 +37,17 @@ def port_number(value: str) -> int:
     return port
 
 
-def check_socket(port: int) -> None:
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1", port))
+LOOPBACK = {"127.0.0.1", "localhost", "::1"}
+
+
+def check_socket(port: int, host: str = "127.0.0.1") -> None:
+    with socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET) as probe:
+        probe.bind((host, port))
+
+
+def probe_host(host: str) -> str:
+    """Address the launcher uses for its own readiness checks."""
+    return "127.0.0.1" if host in LOOPBACK | {"0.0.0.0"} else (f"[{host}]" if ":" in host else host)
 
 
 def wait_until_ready(process: subprocess.Popen, url: str, timeout: float) -> None:
@@ -73,12 +87,21 @@ def shutdown(process: subprocess.Popen) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--console-port", default=3000, type=port_number)
-    parser.add_argument("--api-port", default=8000, type=port_number)
+    env_get = os.environ.get
+    parser.add_argument("--console-port", default=env_get("AERONEXUS_CONSOLE_PORT", "3000"), type=port_number)
+    parser.add_argument("--api-port", default=env_get("AERONEXUS_API_PORT", "8000"), type=port_number)
+    parser.add_argument("--console-host", default=env_get("AERONEXUS_CONSOLE_HOST", "127.0.0.1"))
+    parser.add_argument("--console-mode", choices=("dev", "prod"), default=env_get("AERONEXUS_CONSOLE_MODE", "dev"),
+                        help="dev = next dev; prod = next build (when missing or --rebuild) then next start.")
+    parser.add_argument("--rebuild", action="store_true", help="Force a production console build.")
+    parser.add_argument("--expose-console", action="store_true",
+                        help="Allow a non-loopback console host (requires AERONEXUS_ALLOWED_ORIGINS).")
     parser.add_argument("--duration", type=int, default=0, help="Bound the ready service lifetime in seconds for QA.")
     args = parser.parse_args()
     if args.api_port == args.console_port or args.duration < 0:
         parser.error("Use distinct ports and a nonnegative duration.")
+    if args.console_host not in LOOPBACK and not (args.expose_console and os.environ.get("AERONEXUS_ALLOWED_ORIGINS")):
+        parser.error("A non-loopback console host needs --expose-console and AERONEXUS_ALLOWED_ORIGINS.")
     node = shutil.which("node")
     next_cli = OCC / "node_modules" / "next" / "dist" / "bin" / "next"
     missing = [module for module in ("fastapi", "uvicorn", "pydantic", "pyarrow", "pandas", "psutil")
@@ -93,7 +116,7 @@ def main() -> int:
     try:
         root = confidential_root()
         check_socket(args.api_port)
-        check_socket(args.console_port)
+        check_socket(args.console_port, args.console_host)
     except (ValueError, OSError) as error:
         print(f"Cannot start the local workspace: {error}", file=sys.stderr)
         return 1
@@ -118,16 +141,12 @@ def main() -> int:
     for key in ("NODE_OPTIONS", "PYTHONSTARTUP", "PWDEBUG", "NEXT_PUBLIC_API_URL"):
         env.pop(key, None)
     api = f"http://127.0.0.1:{args.api_port}"
-    console = f"http://127.0.0.1:{args.console_port}"
+    console = f"http://{probe_host(args.console_host)}:{args.console_port}"
 
-    runtime = None
-    runtime_file = root / "research" / "runtime.py"
-    if runtime_file.is_file():
-        spec = importlib.util.spec_from_file_location("aeronexus_product_watchdog", runtime_file)
-        runtime = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(runtime)
-
+    sys.path.insert(0, str(REPO))
     from contextlib import nullcontext
+
+    from pipelines import runtime  # job registry + heartbeat in <root>/runs and <root>/ledger
 
     # A user-owned interactive server may run beyond the research watchdog's normal job budgets.
     budget = args.duration + 180 if args.duration else 365 * 24 * 3600
@@ -151,8 +170,16 @@ def main() -> int:
                     job.beat(stage="starting API", api_pid=backend.pid)
                 wait_until_ready(backend, api + "/v1/ready", 35)
                 api_ready_at = time.monotonic()
+                if args.console_mode == "prod" and (args.rebuild or not (OCC / ".next" / "BUILD_ID").exists()):
+                    if job:
+                        job.beat(stage="building console", api_pid=backend.pid)
+                    built = subprocess.run([node, str(next_cli), "build", "--webpack"], cwd=OCC, env=env,
+                                           stdout=console_log, stderr=subprocess.STDOUT, timeout=900)
+                    if built.returncode:
+                        raise RuntimeError("Production console build failed. See the local log.")
+                command = ["dev", "--webpack"] if args.console_mode == "dev" else ["start"]
                 frontend = subprocess.Popen(
-                    [node, str(next_cli), "dev", "--webpack", "--hostname", "127.0.0.1", "--port", str(args.console_port)],
+                    [node, str(next_cli), *command, "--hostname", args.console_host, "--port", str(args.console_port)],
                     cwd=OCC, env=env, stdout=console_log, stderr=subprocess.STDOUT,
                 )
                 processes.append(frontend)
