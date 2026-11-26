@@ -215,3 +215,23 @@ def test_inconclusive_severe_delay_cells_are_not_valid_when_a_valid_list_is_publ
     p, ok, lims = p_gt60(tab, 25.0, 0)
     assert ok is False and "NOT VALIDATED" in lims[0]
     assert p_gt60(tab, 50.0, 0)[1] is True  # pred 50 -> bin 4 -> cell 4 (RELIABLE everywhere)
+
+
+def test_h0_baseline_capped_low_where_cancellations_are_visible_at_cutoff():
+    """D-1: an H0 baseline touching a station with snapshot-visible cancellations is labelled and capped LOW;
+    an H0 leg elsewhere is not flagged. Predictions are unchanged by the cap."""
+    from aeronexus_core.contracts.types import LegStatus
+
+    from .fixtures import leg, snapshot
+
+    base = rotation()
+    legs = list(base.legs) + [leg("X", "CCC", "AAA", 30, status=LegStatus.CANCELLED),
+                              leg("Z", "DDD", "EEE", 400)]
+    s = snapshot(legs, as_of_min=0, sid="d1")
+    f = {x.leg_id: x for x in forecast(ForecastRequest(request_id="d1", snapshot=s), ctx_of(s)).forecasts}
+    assert f["S1"].horizon == Horizon.H0 and f["Z"].horizon == Horizon.H0
+    assert any(x.startswith("DISRUPTION_CONTEXT_UNAVAILABLE") for x in f["S1"].limitations)
+    assert not any(x.startswith("DISRUPTION_CONTEXT_UNAVAILABLE") for x in f["Z"].limitations)
+    assert all(any(x.startswith("HISTORICAL_BASELINE") for x in f[k].limitations) for k in ("S1", "Z"))
+    assert f["S1"].confidence.value == "LOW"
+    assert f["S1"].expected_dep_delay == pytest.approx(EXPECTED_DEP["S1"])

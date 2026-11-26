@@ -11,7 +11,8 @@ prediction-bin-conditional coverages measured on F4 (disjoint from the F1-F3 cal
 interval whose measured coverage is < level - 0.10 is returned with valid=False (do not use for decisions).
 Known limitation (disclosed on every interval): realised delays >= 60 min are under-covered (F4: D3c 0.55, D1 0.27).
 Confidence is a CONFIGURED rule (not a probability): HIGH observed / H1 with known tail; MEDIUM H1R depth 1-2 or H0;
-LOW deeper recursion, fallbacks, no history; INFERRED tails cap at MEDIUM (LOW if tail confidence < 0.9).
+LOW deeper recursion, fallbacks, no history; INFERRED tails cap at MEDIUM (LOW if tail confidence < 0.9);
+H0 legs touching a station with cancellations visible at the cutoff are capped at LOW (D-1, conservative).
 """
 from __future__ import annotations
 
@@ -152,6 +153,10 @@ def forecast(req: ForecastRequest, ctx: SnapshotContext) -> ForecastResponse:
         for i in r.legs:
             run = min(run, float(tconf[i]))
             chain_min_conf[int(i)] = run
+    # D-1 (conservative, pending prospective validation): stations with cancellations already visible in the
+    # decision-time snapshot. H0 has no same-day inputs, so its label is capped to LOW there. Derived only from the
+    # snapshot itself (cutoff-masked), never from later outcomes; predictions and model selection are unchanged.
+    disrupted = {x for g in s.legs if g.status == LegStatus.CANCELLED for x in (g.origin, g.destination)}
     h1_rows = []  # depth-0 H1 legs -> one batched classifier call
     for lid in ids:
         i = st.leg_index[lid]
@@ -273,8 +278,8 @@ def forecast(req: ForecastRequest, ctx: SnapshotContext) -> ForecastResponse:
         dep = float(prep.base_h0[i])
         src = str(prep.base_h0_source[i])
         # FA-03: H0 is a day-ahead forecast. It does not react to the disruption it may be used in; the confidence
-        # label below is an evidence-availability rule (model loaded, history present), NOT a calibrated probability
-        # and NOT conditional on today's disruption state. A disruption-aware cap is user decision D-1 (not applied).
+        # label below is an evidence-availability rule (model loaded, history present), NOT a calibrated probability.
+        # D-1: where cancellations are visible at the leg's origin/destination at the cutoff, the label is capped LOW.
         lim.append("DAY_AHEAD_ONLY: schedule and 28-day history only; same-day state (cancellations, observed delays, "
                    "inbound aircraft) is not an input, so this forecast does not change as the disruption develops")
         lim.append("CONFIDENCE_IS_EVIDENCE_LABEL: the confidence level reflects model and history availability, not "
@@ -302,6 +307,11 @@ def forecast(req: ForecastRequest, ctx: SnapshotContext) -> ForecastResponse:
         conf = Confidence.MEDIUM if (M.d1 is not None and not no_hist) else Confidence.LOW
         if fb.used or (iv is not None and not iv.valid):
             conf = _cap(conf, Confidence.LOW)
+        lim.append("HISTORICAL_BASELINE: schedule and prior-history baseline, not a disruption-aware forecast")
+        if g.origin in disrupted or g.destination in disrupted:
+            conf = _cap(conf, Confidence.LOW)
+            lim.append("DISRUPTION_CONTEXT_UNAVAILABLE: cancellations are visible at this leg's origin or destination "
+                       "at the decision time, but this baseline cannot use them; confidence capped at LOW")
         out.append(LegForecast(leg_id=lid, as_of_utc=s.as_of_utc, horizon=Horizon.H0, recursion_depth=0,
                                model_id="d1_lgb_l1" if M.d1 is not None else src,
                                model_version=M.model_versions().get("d1_lgb_l1", "history_fallback"),
