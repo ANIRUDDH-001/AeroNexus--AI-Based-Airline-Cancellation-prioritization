@@ -16,8 +16,9 @@ jobs:
           cache: pip
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
-      - run: python -m pytest -q
-      - name: generator smoke (small + medium must validate)
+      - name: tests (no confidential data in CI; real-data tests skip)
+        run: python -m pytest -q
+      - name: legacy synthetic prototype smoke (see LEGACY.md; not product evidence)
         run: |
           python -m aeronexus_datagen.cli --size small --seed 1 --validate --out /tmp/small.json
           python -m aeronexus_datagen.cli --size medium --seed 1 --validate --out /tmp/medium.json
