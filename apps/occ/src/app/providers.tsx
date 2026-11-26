@@ -4,14 +4,13 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 import { makeQueryClient } from "@/lib/query";
 import { TooltipProvider } from "@/components/ui/overlay";
-import { EngineProvider } from "@/hooks/useEngine";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(makeQueryClient);
   return (
     <QueryClientProvider client={client}>
       <TooltipProvider delayDuration={200}>
-        <EngineProvider>{children}</EngineProvider>
+        {children}
         <Toaster
           position="bottom-right"
           toastOptions={{

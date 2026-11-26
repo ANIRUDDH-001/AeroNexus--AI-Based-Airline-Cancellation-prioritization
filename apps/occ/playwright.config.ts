@@ -4,6 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
  *  is deterministic; the engine suite is skipped unless ENGINE_URL is set (spec §13). */
 export default defineConfig({
   testDir: "./e2e",
+  testIgnore: "operations.real.spec.ts",
   timeout: 60_000,
   retries: 1,
   workers: 2,

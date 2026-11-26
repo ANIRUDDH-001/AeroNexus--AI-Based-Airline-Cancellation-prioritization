@@ -5,6 +5,8 @@
    reserved for what is lit up, and coral / mint / lilac for flight state. Depth comes from wells (cut in)
    and panels (raised), never from shadows or gradients. See DESIGN.md and the spec, §3. */
 :root {
+  --font-archivo: "Archivo", "Segoe UI";
+  --font-plex-mono: "IBM Plex Mono", "Cascadia Mono", Consolas;
   --graphite: #141518;
   --well: #0d0e10;
   --panel: #1b1c20;

@@ -5,7 +5,7 @@
 // Offline promise: every page shell, its scripts and fonts, the icons, the map land and the whole precomputed demo
 // bundle are stored at install. Engine calls are never cached; the client's own static fallback answers from the
 // bundle when the engine is unreachable, and the bundle is here even with no network at all.
-const BUILD = "20260915034321-rn64";
+const BUILD = "20261007053902-fzfa";
 const CACHE = `aeronexus-${BUILD}`;
 const ROUTES = ["/", "/flights", "/runs", "/parameters", "/cases", "/data", "/how-it-works"];
 const ASSETS = ["/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png", "/geo/south-asia.json"];
