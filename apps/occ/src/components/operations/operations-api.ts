@@ -40,7 +40,7 @@ export type CoreDetails = {
   audit?: { wall_ms: number; request_id: string; provenance: { model_versions: Record<string, string>; core_version: string } } | null;
 };
 export type Cost = { value: number; interpretation_id: string; explanation: string; recomputed_value: number | null;
-  components: { term_id: string; label: string; value: number; semantic_status: string }[] };
+  components: { term_id: string; label: string; value: number; semantic_status: string; detail?: Record<string, unknown> }[] };
 export type Constraint = { constraint_id: string; status: string; basis: string; detail: string };
 export type Unit = { unit_id: string; leg_ids: string[]; outstation: string; direction: string; pairing: string | null; load_factor_filled: boolean };
 export type Plan = { rank: number; unit_ids: string[]; leg_ids: string[]; objective: Cost; ranking_scope: string; tie_with_rank: number | null };
@@ -51,7 +51,8 @@ export type Allocation = CoreDetails & {
     quantisation?: { plan_error_bound: number; optimality_gap_bound: number; near_tie_ranks: number[] };
     verification?: {
     rank: number; passed: boolean; checks: { check_id: string; passed: boolean; detail: string }[];
-  }[] }; capabilities: Capability[]; comparator: { objective?: number | null; optimum_minus_heuristic?: number };
+  }[] }; capabilities: Capability[]; comparator: { name?: string; objective?: number | null; unit_ids?: string[]; optimum_minus_heuristic?: number };
+  marginal_costs?: { group: string; cut_count: number; next_marginal_cost: number | null; last_marginal_cost: number | null }[];
 };
 export type Recovery = CoreDetails & { search?: { evaluations_completed: number; timed_out: boolean; wall_ms: number;
   candidates_generated: Record<string, number>; candidates_rejected: Record<string, number> } | null; plans: {
@@ -123,3 +124,6 @@ export const timeIST = (value: string | null | undefined) => value ? clock.forma
 export const valueText = (value: number | null | undefined) => typeof value === "number" && Number.isFinite(value) ? numbers.format(value) : "—";
 export const human = (value: string) => value.toLowerCase().replaceAll("_", " ");
 export const minuteLabel = (minute: number) => `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
+export type LedgerEntry = { decision_id: string; recorded_at_utc: string; rank: number; snapshot_id: string; note: string;
+  station: string | null; day: string | null; as_of_utc: string | null; cut_target: number | null; unit_type: string | null;
+  start_minute: number | null; end_minute: number | null; objective: number | null; leg_count: number | null; comparator_objective: number | null };

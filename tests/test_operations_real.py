@@ -304,6 +304,10 @@ def test_real_allocation_verification_restrictions_and_selection(client, event, 
     assert first_save.json()["data"] == second_save.json()["data"]
     assert client.post("/v1/controller-decision", json={**choice, "rank": True}).status_code == 422
     assert client.post("/v1/controller-decision", json={**choice, "note": "Changed"}).status_code == 409
+    ledger = client.get("/v1/controller-decisions").json()["data"]
+    assert [row["decision_id"] for row in ledger] == [first_save.json()["data"]["decision_id"]]
+    assert ledger[0]["note"] == "Integration verification" and ledger[0]["rank"] == first.rank
+    assert ledger[0]["objective"] == first.objective.value and ledger[0]["station"] == body["station"]
     stale = client.post("/v1/allocation-impact", params={"result_request_id": "f" * 32}, json=body)
     assert stale.status_code == 409 and stale.json()["data"]["code"] == "RESULT_EXPIRED"
     wrong = client.post("/v1/allocation-impact", params={"result_request_id": choice["result_request_id"]},

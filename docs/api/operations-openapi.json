@@ -585,6 +585,47 @@
     "summary": "Controller Decision"
    }
   },
+  "/v1/controller-decisions": {
+   "get": {
+    "description": "Read-only view of the local controller review ledger, newest first.",
+    "operationId": "controller_decisions_v1_controller_decisions_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Controller Decisions"
+   }
+  },
   "/v1/events": {
    "get": {
     "operationId": "events_v1_events_get",

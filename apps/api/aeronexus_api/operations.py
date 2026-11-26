@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import sqlite3
 from collections import Counter, OrderedDict
@@ -717,6 +718,34 @@ def controller_decision(request: Request, body: ControllerSelection):
                  body.rank, snapshot_id, solved.inputs, solved.result, body.note),
             )
     return emit(request, {"decision_id": decision_id}, snapshot_id=snapshot_id, basis="historical_controller_review")
+
+
+@app.get(API + "/controller-decisions")
+def controller_decisions(request: Request, limit: Annotated[int, Query(ge=1, le=200)] = 50):
+    """Read-only view of the local controller review ledger, newest first."""
+    db_path = store(request).file("integration_coordination/controller_review.sqlite3")
+    rows: list[dict[str, Any]] = []
+    if db_path.exists():
+        with closing(sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True, timeout=2)) as db:
+            has_table = db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'controller_decisions'").fetchone()
+            found = db.execute(
+                "SELECT decision_id, recorded_at_utc, rank, snapshot_id, inputs, result, note FROM controller_decisions "
+                "ORDER BY recorded_at_utc DESC LIMIT ?", (limit,)).fetchall() if has_table else []
+        for decision_id, recorded_at, rank, snapshot_id, inputs, result, note in found:
+            given, solved = json.loads(inputs), json.loads(result)
+            plan = next((item for item in solved.get("plans", []) if item.get("rank") == rank), None)
+            rows.append({
+                "decision_id": decision_id, "recorded_at_utc": recorded_at, "rank": rank, "snapshot_id": snapshot_id,
+                "note": note, "station": given.get("station"), "day": given.get("day"), "as_of_utc": given.get("as_of_utc"),
+                "cut_target": given.get("cut_target"), "unit_type": given.get("unit_type"),
+                "start_minute": given.get("start_minute"), "end_minute": given.get("end_minute"),
+                "objective": plan["objective"]["value"] if plan else None,
+                "leg_count": len(plan["leg_ids"]) if plan else None,
+                "comparator_objective": (solved.get("comparator") or {}).get("objective"),
+            })
+    return emit(request, rows, basis="historical_controller_review",
+                limitations=["Local review ledger. Selections are recorded for review, not dispatched."])
 
 
 @app.post(API + "/allocation-impact")
