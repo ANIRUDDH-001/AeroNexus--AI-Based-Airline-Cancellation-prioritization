@@ -14,11 +14,11 @@ from tests.factories import tiny_instance
 
 
 def test_cors_origins_are_normalised_to_scheme_host():
-    assert settings.normalise_origin("https://aeronexus-app.vercel.app/#") == "https://aeronexus-app.vercel.app"
-    assert settings.normalise_origin(" https://Aeronexus-App.vercel.app/ ") == "https://aeronexus-app.vercel.app"
+    assert settings.normalise_origin("https://console.example.org/#") == "https://console.example.org"
+    assert settings.normalise_origin(" https://Console.Example.org/ ") == "https://console.example.org"
     assert settings.normalise_origin("http://localhost:5173/anything?x=1") == "http://localhost:5173"
     assert settings.normalise_origin("https://x.example.com:443") == "https://x.example.com"
-    assert settings.normalise_origin("app.vercel.app") == "https://app.vercel.app"
+    assert settings.normalise_origin("app.example.org") == "https://app.example.org"
     assert settings.normalise_origin("") is None and settings.normalise_origin("'") is None
     assert settings.cors_origins("https://a.app/#, https://a.app, http://localhost:5173") == ["https://a.app", "http://localhost:5173"]
 

@@ -16,7 +16,8 @@ pipelines may import a module listed below (static, transitive check, including 
 | `configs/`, `data/cases/`, `data/static-runs/`, `data/benchmarks/` | Prototype presets and synthetic outputs | Legacy |
 | `apps/occ` pages `/`, `/flights`, `/runs`, `/parameters`, `/cases`, `/data`, `/how-it-works` | Prototype console | Redirected to `/operations` in local operations mode |
 | `tests/test_*.py` except `test_operations_*`, `test_import_boundary.py` | Prototype tests | Kept green |
-| `docs/legacy/` | Prototype plan, brief, pitch, hosted-deploy notes, `render.yaml` | Archived (moved, not deleted) |
+| `docs/legacy/` | Prototype plan, brief, pitch | Archived (moved, not deleted) |
+| Hosted stack (Render keepalive workflow, `render.yaml`, hosted-deploy notes, prototype `apps/api/Dockerfile`) | Retired hosting of the prototype | Removed 2026-11-26; the root `Dockerfile` builds the operations API only; Vercel git deployments disabled in `apps/occ/vercel.json` |
 
-Rules: do not import these modules from active code; do not cite their outputs as evidence; do not deploy the
-archived `render.yaml`. Removing any of it needs an explicit decision by the maintainers.
+Rules: do not import these modules from active code; do not cite their outputs as evidence; do not reintroduce hosted
+deployment of the prototype. Removing any of it needs an explicit decision by the maintainers.

@@ -52,7 +52,7 @@ export function InstallApp() {
       {state === "none" && (
         <p className="px-3 text-[13px] text-ivory-3">
           {secure === "http"
-            ? "This browser will not install from an http:// address. Open https://aeronexus-app.vercel.app to install."
+            ? "This browser will not install from an http:// address. Serve the console over https on your own host to install it."
             : worker === "nosw"
               ? "Preparing the offline copy; the install offer appears once it is ready. Reload in a few seconds."
               : "This browser has not offered an install yet. Chrome and Samsung Internet: menu → Install app or Add to Home screen."}

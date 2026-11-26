@@ -3,7 +3,7 @@
 AERONEXUS_DB_URL     sqlite:///./aeronexus.db (local)  |  postgresql+psycopg://... (Supabase, demo)
 AERONEXUS_CONFIG_DIR path to the YAML registries (default: <repo>/configs)
 AERONEXUS_CORS       comma-separated allowed browser origins (default: localhost dev servers). Values are
-                     normalised to scheme://host[:port] - a pasted "https://app.vercel.app/#" still works.
+                     normalised to scheme://host[:port] - a pasted "https://app.example.org/#" still works.
 AERONEXUS_CORS_REGEX optional regex for extra origins (e.g. Vercel preview deployments)
 AERONEXUS_WRITE_KEY  optional; when set, destructive/config routes require header X-AeroNexus-Key
 NARRATION_*          see narration.py (only the key is mandatory; base URL and model default to Gemini)
