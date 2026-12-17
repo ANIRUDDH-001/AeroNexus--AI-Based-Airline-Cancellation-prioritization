@@ -32,9 +32,7 @@ unreachable from the API, the core engine and the pipelines.
 1. `GET /v1/events`, `/v1/replay` — choose a disruption and a decision cutoff. The snapshot masks everything after
    the cutoff (later actuals, later assignments, bookings without documented timing). A cancellation becomes visible
    at its scheduled departure.
-2. `POST /v1/candidates` — eligible units at a station and time window: single legs (`LEG`) or out-and-back cycles
-   (`CYCLE`: an outbound leg and the next return departing at least 20 min after its arrival — a schedule rule, not
-   confirmed aircraft continuity). Mandatory and excluded actions are applied here.
+2. `POST /v1/candidates` — eligible units at a station and time window: single legs (`LEG`) or schedule-based out-and-back cycles (`CYCLE`). Aircraft continuity is inferred when assignments are missing. Mandatory and excluded actions are applied here.
 3. `POST /v1/allocate` — exact top-k cut allocation for target K (section 3): ranked plans, ties, cost breakdown,
    verification checks, the frequency-first benchmark and a `result_request_id` receipt.
 4. `POST /v1/allocation-impact` — deterministic network simulation of do-nothing vs the selected plan on the same
@@ -45,12 +43,7 @@ Supporting: `POST /v1/forecast`, `POST /v1/reconstruct`. Experimental: `POST /v1
 
 ## 3. Cut allocation (core capability)
 
-- **Objective** (`costs/cancel.py`, interpretation `o1_cancel_family_v1` in `costs/registry.py`): per route with
-  `f` scheduled legs of which `n` are cancelled, `n·base·(1 − min(MAX, RED·(f−n))) + FULL·Σ load factor`
-  (+ optional cancel-close-to-now). Costs couple within a route, so greedy rules are not guaranteed optimal.
-  Values are **solver units with unverified semantics** and are never presented as money. Code addresses
-  parameters by neutral term keys; the source labels live only in the confidential term map. Bookings are masked at
-  the cutoff, so the load-factor term is 0 in decision-time runs.
+- **Objective** (`costs/cancel.py` and `costs/registry.py`). Route-level costs depend on the selected set of cancellations, which can make greedy selection suboptimal. The system reports configured solver units. Decision-time inputs exclude information unavailable at the cutoff.
 - **Solver** (`allocation/solver.py`): per-route cost tables → exact dynamic programme across routes for the
   optimum → k-best extraction for ranked alternatives. Ranking modes: distinct plans (default), distinct objective
   values, distinct cut counts. Equal-cost plans are disclosed as ties.
@@ -114,7 +107,7 @@ python -m pipelines.watchdog --job-id <ID> --mem-mb 2400 --timeout-s 900 --log <
 |---|---|
 | `ingest <raw_dir>` | canonical legs, delays, crew qualifications, curfews, cost rows, manifest |
 | `fix_v1_1` | `legs_v1_1.parquet` (early-across-midnight correction) |
-| `events` | event days: cancellations ≥ max(50, trailing 28-non-event-day median + 5·MAD) |
+| `events` | disruption windows inferred from historical cancellations |
 | `delay_data`, `delay_ml`, `delay_eval` | features, models, metrics |
 | `build_serving` | `models/serving` bundle and manifest |
 | `cost_eval` | pre-registered 1,600-case allocation evaluation |

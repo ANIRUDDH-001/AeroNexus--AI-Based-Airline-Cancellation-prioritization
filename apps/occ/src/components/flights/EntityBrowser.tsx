@@ -210,7 +210,7 @@ function EntityDrawer({ entity, table, row, dayId, clock, boardHref, flightState
     },
     onError: (e) => toast.error(needsWriteKey(e) ? "Editing needs the write key" : e instanceof Error ? e.message : "Could not save"),
   });
-  const blocked = demo ? "Unavailable while the engine is asleep" : health?.write_key_required && !process.env.NEXT_PUBLIC_API_KEY ? "Editing needs the write key (set NEXT_PUBLIC_API_KEY)" : null;
+  const blocked = demo ? "Unavailable while the engine is asleep" : health?.write_key_required ? "Protected engine. Editing is disabled in this console." : null;
   const fs = flightState as { status?: string; delay_min?: number; reason?: string | null; risk_reasons?: string[] } | undefined;
   return (
     <div className="space-y-4 text-[13px]">

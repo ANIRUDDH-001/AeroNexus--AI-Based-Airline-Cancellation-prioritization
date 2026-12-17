@@ -61,5 +61,5 @@ res = {"candidates": int(cand.sum()), "tail_candidates": int(len(c_idx)), "chain
 ledger.append("data", {"title": "legs v1.1: midnight-crossing 'EARLY' rows reinterpreted as late departures (chain-validated); is_int from ICAO",
                        "category": "experimentally_validated", "dataset_version": "v1.1", "supersedes": "legs_v1 time fields for these rows",
                        "code_version": ledger.code_version(), "results": res, "artifact": "data/canonical/legs_v1_1.parquet",
-                       "reproduce": "python research/fix_v1_1.py"})
+                       "reproduce": "python -m pipelines.fix_v1_1"})
 print(json.dumps(res, indent=1))

@@ -57,5 +57,17 @@ data.zip
 apps/occ/test-results/
 apps/occ/playwright-report/
 
-# research evidence: aggregate result tables are publishable (sanitized; see research/README.md)
-!research/results/**/*.csv
+
+# Private project documentation and internal artifacts
+/_internal_local/
+/SECURITY_REMEDIATION_REPORT.md
+/Project-1 Dev report.pdf
+/Project-1 Vulnerability report.pdf
+/apps/occ/AGENTS.md
+
+# Local credentials and generated health-check output
+*.pem
+*.key
+*.p12
+*.pfx
+/health.json

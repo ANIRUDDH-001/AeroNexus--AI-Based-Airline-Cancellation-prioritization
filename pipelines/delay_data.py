@@ -121,5 +121,5 @@ with runtime.Job("J-W2-data", "E-P2-W2-00", 8, "stages", ["data/features/delay_v
            "cols": len(keep), "date_range": [str(O.date.min().date()), str(O.date.max().date())]}
     ledger.append("data", {"title": "Delay feature table v1 (horizon-tagged)", "category": "directly_observed",
         "dataset_version": "features/delay_v1", "code_version": ledger.code_version(), "executed_at": runtime._now(),
-        "results": res, "artifact": "data/features/delay_v1.parquet", "reproduce": "python research/delay_data.py"})
+        "results": res, "artifact": "data/features/delay_v1.parquet", "reproduce": "python -m pipelines.delay_data"})
     job.tick(stage="done"); print(json.dumps(res))

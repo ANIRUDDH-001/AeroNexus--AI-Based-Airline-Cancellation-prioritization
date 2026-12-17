@@ -95,7 +95,7 @@ ledger.append("experiments", {"title": "Disruption event catalogue v2 (J/Y/Z, v1
                                           "cancellations_in_events": int(E.cancellations.sum()) if len(E) else 0,
                                           "total_cancellations": int(c.sum())},
                               "results_path": "reports/eda/events_v2.csv", "runtime_s": el,
-                              "reproduce": "python research/events.py"})
+                              "reproduce": "python -m pipelines.events"})
 pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 60)
 print(E.drop(columns=["families"]).to_string(index=False))
 print("event_days", int(flag.sum()), "events", len(E), "cancels_in_events", int(E.cancellations.sum()), "of", int(c.sum()), "runtime", el)

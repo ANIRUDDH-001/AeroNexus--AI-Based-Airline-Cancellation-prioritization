@@ -10,8 +10,6 @@ import type { paths } from "./api.types";
 import { hhmm } from "./format";
 
 const BASE = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "") || "/api";
-// Optional demo write key (mirrors AERONEXUS_WRITE_KEY on the API); sent on every call, ignored by open routes.
-const WRITE_KEY = process.env.NEXT_PUBLIC_API_KEY || "";
 
 // ---------------------------------------------------------------- types derived from the OpenAPI document
 
@@ -125,7 +123,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<Tagged<T>> 
   let res: Response;
   try {
     res = await fetch(`${BASE}${path}`, {
-      headers: { "Content-Type": "application/json", ...(WRITE_KEY ? { "X-AeroNexus-Key": WRITE_KEY } : {}), ...(init?.headers ?? {}) },
+      headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
       ...init,
     });
   } catch (e) {

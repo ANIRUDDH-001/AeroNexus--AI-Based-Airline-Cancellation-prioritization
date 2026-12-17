@@ -1,9 +1,34 @@
-# Build context = code only. Data, models and every confidential derivative stay outside the repository.
+# Operations API build inputs only.
 **
-!packages/core/
-!packages/data/
-!apps/api/
-**/__pycache__
-**/*.pyc
-**/*.egg-info
+!packages/core/pyproject.toml
+!packages/core/aeronexus_core/
+!packages/data/pyproject.toml
+!packages/data/aeronexus_data/
+!apps/api/pyproject.toml
+!apps/api/aeronexus_api/
+
+# Keep local state and confidential artifacts out of allowed package trees.
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/.*
 **/desktop.ini
+**/_internal_local/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.db
+**/*.sqlite*
+**/*.csv
+**/*.parquet
+**/*.json
+**/*.jsonl
+**/*.xlsx
+**/*.pdf
+**/*.docx
+**/*.log
+**/*.zip
+**/*.joblib
+**/*.pkl
+/_internal_local/

@@ -2,13 +2,13 @@
 
 **Decision support for flight-cancellation prioritization in an airline Operations Control Centre (OCC).**
 Student-track entry, IndiGo × UPES AI Challenge, Problem Statement 01. This is an independent academic project. It
-is not an IndiGo product and is not endorsed by IndiGo.
+was developed independently for the challenge.
 
 When a station has to lose departures (for example, because capacity drops during fog), AeroNexus answers this
 question: **which K flights or rotations should be cancelled so the configured cancellation cost is as low as
 possible?** It also shows what that choice does to the rest of the network.
 
-The tool is advisory. A controller reviews every result, and nothing is dispatched.
+The tool is advisory. A controller reviews every result, and nothing is dispatched. The checked-in demo uses generated flight data.
 
 ## What it does
 
@@ -57,10 +57,10 @@ scripts/run_operations.py       local launcher (API + console)
 scripts/benchmark_operations.py serial latency benchmark against the running services
 scripts/OPERATIONS.md           operator runbook
 scripts/publication_scan.py     pre-commit publication gate (restricted terms loaded from the confidential root)
-research/                       research guide, historical scripts, sanitised aggregate results, ledger
 Dockerfile                      operations API image (no data inside; mount the confidential root)
-docs/ARCHITECTURE.md  technical guide;  docs/api  generated API contract;  docs/adr  decisions
-LEGACY.md, docs/legacy          register and archive of the earlier synthetic prototype
+docs/ARCHITECTURE.md            Technical guide
+docs/api                       Generated operations API contract
+LEGACY.md                      Register of the earlier synthetic prototype
 ```
 
 ## Onboarding without confidential data
@@ -158,15 +158,11 @@ route. Timing depends on the machine and concurrent load. Measured results stay 
 
 ## Capabilities and limits
 
-- The cost objective uses the airline-supplied cost structure, with values in unverified solver units. It is a
-  cancellation-family interpretation (`o1_cancel_family_v1`), not a full delay-versus-cancel trade-off.
-- Bookings are masked at the decision cutoff, so the load-factor term is zero in decision-time runs.
-- The cycle pairing (outbound, then the next return at least 20 minutes after arrival) is a schedule rule. Aircraft
-  continuity is confirmed only where the snapshot shows it.
+- The objective uses configurable cancellation costs in unverified solver units.
+- Decisions use only information available at the cutoff. Schedule-based cycle pairing carries uncertainty when aircraft assignments are missing.
 - Forecast confidence is a configured evidence label, not a calibrated probability.
 - Impact figures are model expectations on a reconstructed network, not observed outcomes.
 - Evaluation so far is retrospective. Prospective validation and an OCC shadow pilot are the next step.
-- Research history, the model comparison register and negative results: [research/README.md](research/README.md).
 
 ## Contributing
 
@@ -179,6 +175,5 @@ route. Timing depends on the machine and concurrent load. Measured results stay 
 ## Legacy synthetic prototype
 
 An earlier prototype was built on a seeded synthetic network before the airline data was available. Its code is
-kept unchanged for history and is registered in [LEGACY.md](LEGACY.md); its documents are archived in
-`docs/legacy`. Its results came from synthetic data and are not evidence for the current system. A test enforces
+available for synthetic demonstrations and is registered in [LEGACY.md](LEGACY.md). Its results describe the prototype and its generated data. A test enforces
 that no product code imports it.

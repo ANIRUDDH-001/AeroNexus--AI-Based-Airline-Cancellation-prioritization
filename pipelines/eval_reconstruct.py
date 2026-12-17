@@ -12,7 +12,7 @@ Pre-registered (written before running):
 * evaluation days disjoint (F4 period incl. its 3 highest-cancellation days); metrics at the chosen threshold:
   coverage, conditional accuracy, top-3, ECE (10 bins) of the confidence among assigned.
 Writes experiments/CORE_06_reconstruction/summary.json and the method card models/serving/reconstruction/r2_sweep_v1.json.
-Run: python research/core/watchdog.py --job-id E-CORE-06 --mem-mb 3000 --timeout-s 3600 --log runs/E-CORE-06.log -- python research/core/eval_reconstruct.py
+Run: python -m pipelines.watchdog --job-id E-CORE-06 --mem-mb 3000 --timeout-s 3600 --log runs/E-CORE-06.log -- python -m pipelines.eval_reconstruct
 """
 from __future__ import annotations
 
@@ -139,7 +139,7 @@ def main():
                                   "results": {"threshold": thr, "eval": card["reliability_at_threshold"],
                                               "eval_disruption": card["reliability_disruption_days"]},
                                   "results_path": "experiments/CORE_06_reconstruction/summary.json",
-                                  "reproduce": "research/core/watchdog.py ... -- python research/core/eval_reconstruct.py",
+                                  "reproduce": "python -m pipelines.watchdog ... -- python -m pipelines.eval_reconstruct",
                                   "caveats": card["caveats"]})
     print(json.dumps(res, indent=1, default=str)[:6000])
 

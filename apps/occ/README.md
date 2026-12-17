@@ -2,10 +2,11 @@
 
 The operations console: one screen that says what is at risk today, what the engine proposes, why, and what it
 costs — then the pages behind it (Flights & resources, Runs, Parameters, Cases & benchmarks, Data, How it works).
-Next.js 16 (App Router), React 19, Tailwind v4, Radix primitives, d3-geo. Design notes in `DESIGN.md`; the spec in
-`docs/superpowers/specs/2026-09-13-occ-console-design.md`.
+Next.js 16 (App Router), React 19, Tailwind CSS, Radix primitives and d3-geo. See the [technical guide](../../docs/ARCHITECTURE.md) for the product data flow.
 
 ## Run it
+
+Use Node.js 22.12 or later on the Node 22 release line, or Node.js 24.
 
 ```bash
 # engine (from the repo root)
@@ -13,7 +14,7 @@ Next.js 16 (App Router), React 19, Tailwind v4, Radix primitives, d3-geo. Design
 
 # console
 cd apps/occ
-npm install
+npm ci
 npm run dev          # http://localhost:3000, /api proxied to the engine on :8000
 ```
 
@@ -30,8 +31,9 @@ bundle in deterministic mode; `python scripts/check_static_parity.py` proves it 
 | variable | where | meaning |
 |---|---|---|
 | `NEXT_PUBLIC_API_URL` | Vercel | the engine's base URL, no trailing slash |
-| `NEXT_PUBLIC_API_KEY` | Vercel, optional | sent as `X-AeroNexus-Key` when the API has `AERONEXUS_WRITE_KEY` |
 | `API_PROXY_TARGET` | local, optional | where `/api` proxies in development |
+
+A hosted legacy engine configured with AERONEXUS_WRITE_KEY rejects unauthenticated writes. Keep that key server-side. The browser console uses read-only access to protected data and configuration.
 
 ## Checks
 

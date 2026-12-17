@@ -1,8 +1,0 @@
-{
- "fixtures": 400,
- "mode_comparisons": 1200,
- "large_tie_class": "92045125813734238026462263037378063990076729140",
- "tied_plans_returned": 3,
- "nonconvex_optimum": 5,
- "nonconvex_greedy": 8
-}

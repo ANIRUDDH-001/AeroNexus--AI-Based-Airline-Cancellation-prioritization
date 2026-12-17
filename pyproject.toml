@@ -7,7 +7,7 @@ pythonpath = [".", "packages/core", "packages/data", "packages/datagen", "packag
 [tool.ruff]
 line-length = 110
 target-version = "py311"
-extend-exclude = ["apps/occ", "docs", "research"]  # research/: historical scripts kept as run
+extend-exclude = ["apps/occ", "docs", "_internal_local"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

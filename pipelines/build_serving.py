@@ -250,7 +250,7 @@ def main():
             ledger.append("experiments", {"title": "CORE-01 serving model set + grouped conformal calibration", "status": "completed",
                                           "category": "experimentally_validated", "executed_at": runtime._now(), "code_version": ledger.code_version(),
                                           "results": {"D1": res["D1"], "artifacts": res["artifacts"], "calibration_F4": head},
-                                          "results_path": "experiments/CORE_01_serving/summary.json", "reproduce": "python research/core/build_serving.py",
+                                          "results_path": "experiments/CORE_01_serving/summary.json", "reproduce": "python -m pipelines.build_serving",
                                           "caveats": "F4 was inspected in Phase II (not pristine); F1-F3 calibration residuals come from 3 fold models; "
                                                      "recursion = D4 protocol (anchor = first leg of tail-day); coverage is marginal per leg"})
         job.tick(stage="ledger")

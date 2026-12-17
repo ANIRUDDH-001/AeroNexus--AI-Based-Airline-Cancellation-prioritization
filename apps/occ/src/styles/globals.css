@@ -3,7 +3,7 @@
 /* ------------------------------------------------------------------ tokens: "Sodium night"
    A dark room; what matters is lit. Warm graphite surfaces, ivory text, one warm colour (sodium amber)
    reserved for what is lit up, and coral / mint / lilac for flight state. Depth comes from wells (cut in)
-   and panels (raised), never from shadows or gradients. See DESIGN.md and the spec, §3. */
+   and panels (raised), never from shadows or gradients.  */
 :root {
   --font-archivo: "Archivo", "Segoe UI";
   --font-plex-mono: "IBM Plex Mono", "Cascadia Mono", Consolas;

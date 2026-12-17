@@ -7,4 +7,6 @@
 pytest>=8
 ruff>=0.6
 httpx>=0.27
+certifi>=2026.10.18
+setuptools>=84.1.0
 psutil>=5.9

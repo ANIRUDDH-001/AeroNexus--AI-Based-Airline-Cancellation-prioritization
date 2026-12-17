@@ -79,7 +79,7 @@ export function ParametersPage() {
     return () => clearTimeout(id);
   }, [env]);
 
-  const blocked = demo ? "Unavailable while the engine is asleep" : health?.write_key_required && !process.env.NEXT_PUBLIC_API_KEY ? "Editing needs the write key (set NEXT_PUBLIC_API_KEY)" : null;
+  const blocked = demo ? "Unavailable while the engine is asleep" : health?.write_key_required ? "Protected engine. Editing is disabled in this console." : null;
   const dirty = {
     search: !!env && !!search && JSON.stringify(search) !== JSON.stringify(env.config.search),
     terms: !!env && !!terms && JSON.stringify(terms) !== JSON.stringify(env.config.objective_terms),
